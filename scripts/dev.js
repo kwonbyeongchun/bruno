@@ -32,6 +32,11 @@ let detectedPort = null;
 // Regex to match rsbuild's local URL output (e.g., "➜ Local:    http://localhost:3000/")
 const portRegex = /Local:\s+http:\/\/localhost:(\d+)/;
 
+// rsbuild colorizes its output, so the label and URL are separated by ANSI escape
+// codes (e.g. "Local:    \x1b[36mhttp://localhost:3010/"). Strip them before matching.
+ 
+const ansiRegex = /\x1b\[[0-9;]*m/g;
+
 console.log(`\n${colors.bright}${colors.yellow}🚀 Starting Bruno development environment...${colors.reset}\n`);
 
 // Start the rsbuild dev server
@@ -47,7 +52,7 @@ webProcess.stdout.on('data', (data) => {
 
   // Try to detect the port from rsbuild output
   if (!detectedPort) {
-    const match = output.match(portRegex);
+    const match = output.replace(ansiRegex, '').match(portRegex);
     if (match) {
       detectedPort = match[1];
       log.success(`Detected dev server on port ${colors.bright}${detectedPort}${colors.reset}`);
