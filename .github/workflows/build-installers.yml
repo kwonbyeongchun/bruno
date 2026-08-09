@@ -1,0 +1,77 @@
+name: Build Installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }} installer
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows
+            artifact: bruno-windows-installer
+            files: packages/bruno-electron/out/*.exe
+            experimental: false
+          - os: ubuntu-latest
+            name: Linux
+            artifact: bruno-linux-installers
+            files: |
+              packages/bruno-electron/out/*.AppImage
+              packages/bruno-electron/out/*.deb
+              packages/bruno-electron/out/*.rpm
+            experimental: false
+          # macOS is best-effort: the electron-builder config hardcodes an Apple
+          # signing identity this fork has no certificate for. Code signing is
+          # disabled below, but an unsigned build can still fail — don't block the
+          # Windows/Linux installers on it.
+          - os: macos-latest
+            name: macOS
+            artifact: bruno-macos-installers
+            files: |
+              packages/bruno-electron/out/*.dmg
+              packages/bruno-electron/out/*.pkg
+              packages/bruno-electron/out/*.zip
+            experimental: true
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node Dependencies
+        uses: ./.github/actions/common/setup-node-deps
+
+      - name: Install rpm tooling
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+
+      - name: Build web assets
+        run: npm run build:web
+
+      - name: Build Electron distribution
+        env:
+          # Disable macOS code signing / notarization on the fork (no certificates).
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: node ./scripts/build-electron.js
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: warn
+          retention-days: 14
