@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -13,9 +14,9 @@ import { browseDirectory, exportCollectionToPostman } from 'providers/ReduxStore
 import { exportPostmanCollection } from 'utils/exporters/postman-collection';
 import StyledWrapper from './StyledWrapper';
 
-const FILE_EXISTS_ERROR = 'Name already exists in this location.';
-
 const ExportToPostman = ({ onClose, onExported, collection }) => {
+  const { t } = useTranslation();
+  const FILE_EXISTS_ERROR = t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_FILE_EXISTS');
   const dispatch = useDispatch();
   const inputRef = useRef();
   const [preserveScripts, setPreserveScripts] = useState(false);
@@ -33,15 +34,15 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
     validationSchema: Yup.object({
       fileName: Yup.string()
         .trim()
-        .min(1, 'must be at least 1 character')
-        .max(255, 'must be 255 characters or less')
+        .min(1, t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_MIN_1'))
+        .max(255, t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_MAX_255'))
         .test('is-valid-name', function (value) {
           if (!value) return true;
           const isValid = validateName(value);
           return isValid ? true : this.createError({ message: validateNameError(value) });
         })
-        .required('Name is required'),
-      location: Yup.string().min(1, 'Location is required').required('Location is required')
+        .required(t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_NAME_REQUIRED')),
+      location: Yup.string().min(1, t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_LOCATION_REQUIRED')).required(t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_LOCATION_REQUIRED'))
     }),
     onSubmit: (values) => handleExport(values, false)
   });
@@ -56,7 +57,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
     try {
       const content = exportPostmanCollection(cloneDeep(collection), { preserveScripts });
       await dispatch(exportCollectionToPostman(values.location, `${values.fileName.trim()}.json`, content, overwrite));
-      toast.success('Collection exported successfully');
+      toast.success(t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_SUCCESS'));
       onExported();
     } catch (error) {
       const message = error?.message || String(error);
@@ -66,7 +67,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
         formik.setFieldError('fileName', FILE_EXISTS_ERROR);
         return;
       }
-      toast.error('Failed to export collection: ' + message);
+      toast.error(t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_ERROR', { message }));
     } finally {
       setIsExporting(false);
     }
@@ -98,7 +99,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
     return (
       <div ref={ref} className="flex items-center text-link cursor-pointer">
         <button className="btn-advanced" type="button">
-          Options
+          {t('COMMON.OPTIONS')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -110,9 +111,9 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
       <StyledWrapper>
         <Modal
           size="md"
-          title="Export to Postman"
+          title={t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_TITLE')}
           dataTestId="export-to-postman-modal"
-          confirmText={fileExists ? 'Replace' : 'Export'}
+          confirmText={fileExists ? t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_REPLACE') : t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_EXPORT')}
           confirmButtonColor={fileExists ? 'danger' : 'primary'}
           confirmDisabled={isExporting}
           handleConfirm={() => (fileExists ? handleReplace() : formik.handleSubmit())}
@@ -128,7 +129,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
                     setShowAdvancedOptions(!showAdvancedOptions);
                   }}
                 >
-                  {showAdvancedOptions ? 'Hide Advanced Options' : 'Show Advanced Options'}
+                  {showAdvancedOptions ? t('COMMON.HIDE_ADVANCED_OPTIONS') : t('COMMON.SHOW_ADVANCED_OPTIONS')}
                 </div>
               </Dropdown>
             </div>
@@ -136,7 +137,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
         >
           <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="fileName" className="block font-medium">
-              Name
+              {t('COMMON.NAME')}
             </label>
             <div className="relative">
               <input
@@ -159,7 +160,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
             ) : null}
 
             <label htmlFor="location" className="block font-medium mt-4">
-              Location
+              {t('COMMON.LOCATION')}
             </label>
             <input
               id="location"
@@ -179,7 +180,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
             ) : null}
             <div className="mt-1">
               <span className="text-link cursor-pointer hover:underline" onClick={browse}>
-                Browse
+                {t('COMMON.BROWSE')}
               </span>
             </div>
 
@@ -193,9 +194,9 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
                   data-testid="preserve-scripts-toggle"
                 />
                 <div>
-                  <span className="preserve-scripts-label">Preserve scripts</span>
+                  <span className="preserve-scripts-label">{t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_PRESERVE_SCRIPTS')}</span>
                   <p className="preserve-scripts-description">
-                    Export Bruno scripts without translating them.
+                    {t('SIDEBAR.COLLECTION_MODALS.EXPORT_POSTMAN_PRESERVE_SCRIPTS_DESC')}
                   </p>
                 </div>
               </label>

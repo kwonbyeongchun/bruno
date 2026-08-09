@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState, forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useFormik } from 'formik';
 import toast from 'react-hot-toast';
 import * as Yup from 'yup';
@@ -17,6 +18,7 @@ import Button from 'ui/Button';
 
 const NewFolder = ({ collectionUid, item, onClose }) => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const inputRef = useRef();
   const [isEditing, toggleEditing] = useState(false);
   const [showFilesystemName, toggleShowFilesystemName] = useState(false);
@@ -33,19 +35,19 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
     validationSchema: Yup.object({
       folderName: Yup.string()
         .trim()
-        .min(1, 'must be at least 1 character')
-        .required('name is required'),
+        .min(1, t('SIDEBAR.MODALS.VALIDATION_MIN_LENGTH'))
+        .required(t('SIDEBAR.MODALS.VALIDATION_NAME_REQUIRED')),
       directoryName: Yup.string()
         .trim()
-        .min(1, 'must be at least 1 character')
-        .required('foldername is required')
+        .min(1, t('SIDEBAR.MODALS.VALIDATION_MIN_LENGTH'))
+        .required(t('SIDEBAR.MODALS.NEW_FOLDER_DIRNAME_REQUIRED'))
         .test('is-valid-folder-name', function (value) {
           const isValid = validateName(value);
           return isValid ? true : this.createError({ message: validateNameError(value) });
         })
         .test({
           name: 'folderName',
-          message: 'The folder name "environments" at the root of the collection is reserved in bruno',
+          message: t('SIDEBAR.MODALS.NEW_FOLDER_RESERVED_ENV'),
           test: (value) => {
             if (item?.uid) return true;
             return value && !value.trim().toLowerCase().includes('environments');
@@ -55,10 +57,10 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
     onSubmit: (values) => {
       dispatch(newFolder(values.folderName, values.directoryName, collectionUid, item ? item.uid : null))
         .then(() => {
-          toast.success('New folder created!');
+          toast.success(t('SIDEBAR.MODALS.NEW_FOLDER_SUCCESS'));
           onClose();
         })
-        .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the folder'));
+        .catch((err) => toast.error(err ? err.message : t('SIDEBAR.MODALS.NEW_FOLDER_ERROR')));
     }
   });
 
@@ -75,7 +77,7 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
           className="btn-advanced"
           type="button"
         >
-          Options
+          {t('COMMON.OPTIONS')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -85,10 +87,10 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
   return (
     <Portal>
       <StyledWrapper>
-        <Modal size="md" title="New Folder" hideFooter={true} handleCancel={onClose}>
+        <Modal size="md" title={t('COMMON.NEW_FOLDER')} hideFooter={true} handleCancel={onClose}>
           <form className="bruno-form" onSubmit={formik.handleSubmit}>
             <label htmlFor="folderName" className="block font-medium">
-              Folder Name
+              {t('SIDEBAR.MODALS.FOLDER_NAME')}
             </label>
             <input
               id="folder-name"
@@ -115,10 +117,10 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
               <div className="mt-4">
                 <div className="flex items-center justify-between">
                   <label htmlFor="directoryName" className="flex items-center font-medium">
-                    Folder Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                    {t('SIDEBAR.MODALS.FOLDER_NAME')} <small className="font-normal text-muted ml-1">{t('SIDEBAR.MODALS.ON_FILESYSTEM')}</small>
                     <Help width="300">
                       <p>
-                        You can choose to save the folder as a different name on your file system versus what is displayed in the app.
+                        {t('SIDEBAR.MODALS.HELP_FOLDER_FILESYSTEM')}
                       </p>
                     </Help>
                   </label>
@@ -144,7 +146,7 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
                       id="file-name"
                       type="text"
                       name="directoryName"
-                      placeholder="Folder Name"
+                      placeholder={t('SIDEBAR.MODALS.FOLDER_NAME')}
                       className="block textbox mt-2 w-full"
                       autoComplete="off"
                       autoCorrect="off"
@@ -178,16 +180,16 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
                       toggleShowFilesystemName(!showFilesystemName);
                     }}
                   >
-                    {showFilesystemName ? 'Hide Filesystem Name' : 'Show Filesystem Name'}
+                    {showFilesystemName ? t('SIDEBAR.MODALS.HIDE_FILESYSTEM_NAME') : t('SIDEBAR.MODALS.SHOW_FILESYSTEM_NAME')}
                   </div>
                 </Dropdown>
               </div>
               <div className="flex justify-end">
                 <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-2">
-                  Cancel
+                  {t('COMMON.CANCEL')}
                 </Button>
                 <Button type="submit">
-                  Create
+                  {t('COMMON.CREATE')}
                 </Button>
               </div>
             </div>

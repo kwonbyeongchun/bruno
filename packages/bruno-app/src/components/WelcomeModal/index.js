@@ -12,10 +12,12 @@ import ThemeStep from './ThemeStep';
 import StorageStep from './StorageStep';
 import GetStartedStep from './GetStartedStep';
 import StyledWrapper from './StyledWrapper';
+import { useTranslation } from 'react-i18next';
 
 const TOTAL_STEPS = 4;
 
 const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpenCollection, onStartRequest }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const defaultLocation = get(preferences, 'general.defaultLocation', '');
@@ -51,7 +53,7 @@ const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpe
         }
       };
       return dispatch(savePreferences(updatedPreferences)).catch(() => {
-        toast.error('Failed to save preferences');
+        toast.error(t('WELCOME.FAILED_TO_SAVE_PREFERENCES'));
       });
     }
     return Promise.resolve();
@@ -107,11 +109,11 @@ const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpe
             <Bruno width={48} />
           </div>
           <h1 className="welcome-heading">
-            {step === 1 ? 'Welcome to Bruno' : step === 4 ? 'Ready to go!' : 'Set up Bruno'}
+            {step === 1 ? t('WELCOME.HEADING_WELCOME') : step === 4 ? t('WELCOME.HEADING_READY') : t('WELCOME.HEADING_SETUP')}
           </h1>
           {step === 1 && (
             <p className="welcome-tagline">
-              A fast, Git-friendly, and open-source API client.
+              {t('WELCOME.TAGLINE')}
             </p>
           )}
         </div>
@@ -126,7 +128,7 @@ const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpe
                 key={i}
                 className={`dot ${i + 1 === step ? 'active' : ''} ${i + 1 < step ? 'completed' : ''}`}
                 onClick={() => goTo(i + 1)}
-                aria-label={`Go to step ${i + 1}`}
+                aria-label={t('WELCOME.GO_TO_STEP', { number: i + 1 })}
                 aria-current={i + 1 === step ? 'step' : undefined}
               />
             ))}
@@ -134,21 +136,21 @@ const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpe
 
           <div className="footer-buttons">
             <Button type="button" color="secondary" variant="ghost" onClick={handleSaveAndDismiss}>
-              Skip
+              {t('WELCOME.SKIP')}
             </Button>
             {step > 1 && (
               <Button type="button" color="secondary" variant="ghost" onClick={() => goTo(step - 1)}>
-                Back
+                {t('WELCOME.BACK')}
               </Button>
             )}
             {!isLastStep && (
               <Button type="button" onClick={() => goTo(step + 1)}>
-                {step === 1 ? 'Get Started' : 'Next'}
+                {step === 1 ? t('WELCOME.GET_STARTED') : t('WELCOME.NEXT')}
               </Button>
             )}
             {isLastStep && (
               <Button type="button" color="secondary" onClick={handleSaveAndDismiss}>
-                I'll explore on my own
+                {t('WELCOME.EXPLORE_ON_MY_OWN')}
               </Button>
             )}
           </div>

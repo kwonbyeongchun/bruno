@@ -1,6 +1,7 @@
 import React, { useEffect, useCallback, useMemo, useRef } from 'react';
 import { useFormik } from 'formik';
 import { useSelector, useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { savePreferences, updateActivePreferencesTab } from 'providers/ReduxStore/slices/app';
 import StyledWrapper from './StyledWrapper';
 import * as Yup from 'yup';
@@ -25,10 +26,10 @@ import { getDocsUrlWithVersion } from 'utils/url';
  *                 utils/beta-features.js (imported here as BETA_FEATURE_IDS). It is
  *                 used as the preference key (preferences.beta[id]), the form field
  *                 name and the checkbox id, so it must be stable and unique.
- *   - label       (required) short name shown next to the checkbox.
- *   - description (required) one-line explanation shown under the label.
+ *   - label       (required) i18n key for the short name shown next to the checkbox, resolved with t().
+ *   - description (required) i18n key for the one-line explanation shown under the label, resolved with t().
  *   - docsUrl     (optional) URL to the documentation for the feature.
- *   - action      (optional) object with { label, tab } to render a button that navigates to a specific preferences tab. The label is the button text, and the tab is the tab key (e.g. 'ai', 'cache').
+ *   - action      (optional) object with { label, tab } to render a button that navigates to a specific preferences tab. The label is an i18n key for the button text, and the tab is the tab key (e.g. 'ai', 'cache').
  *
  * To add a beta feature:
  *   1. Add its key to BETA_FEATURES in utils/beta-features.js (e.g. MY_FEATURE: 'my-feature').
@@ -41,30 +42,27 @@ import { getDocsUrlWithVersion } from 'utils/url';
 const BETA_FEATURES = [
   {
     id: BETA_FEATURE_IDS.AI_ASSISTANT,
-    label: 'AI Assistant',
-    description:
-      'Generate scripts, tests, and documentation directly from the request tab. Includes contextual chat, scripting autocomplete, and support for OpenAI, Anthropic, and OpenAI-compatible providers using your own API key.',
-    action: { label: 'Go to AI settings', tab: 'ai' },
+    label: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.LABEL',
+    description: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.DESCRIPTION',
+    action: { label: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.ACTION', tab: 'ai' },
     docsUrl: 'https://link.usebruno.com/docs/ai'
   },
   {
     id: BETA_FEATURE_IDS.FILE_CACHE,
-    label: 'File cache',
-    description:
-      'Speeds up how quickly your collections open by keeping a local cache on disk. Turn it on or clear it anytime from the Cache settings.',
-    action: { label: 'Go to Cache settings', tab: 'cache' }
+    label: 'PREFERENCES.BETA.FEATURES.FILE_CACHE.LABEL',
+    description: 'PREFERENCES.BETA.FEATURES.FILE_CACHE.DESCRIPTION',
+    action: { label: 'PREFERENCES.BETA.FEATURES.FILE_CACHE.ACTION', tab: 'cache' }
   },
   {
     id: BETA_FEATURE_IDS.AKAMAI_EDGEGRID,
-    label: 'Akamai EdgeGrid',
-    description:
-      'Sign requests with the Akamai EdgeGrid authentication scheme. Select it from the Auth type dropdown on any request, folder, or collection.',
+    label: 'PREFERENCES.BETA.FEATURES.AKAMAI_EDGEGRID.LABEL',
+    description: 'PREFERENCES.BETA.FEATURES.AKAMAI_EDGEGRID.DESCRIPTION',
     docsUrl: 'https://link.usebruno.com/docs/auth'
   },
   {
     id: BETA_FEATURE_IDS.MOCK_SERVER,
-    label: 'Mock Server',
-    description: 'Run a local mock server using response examples defined in your collection. Serve mock API responses for frontend development without a real backend.',
+    label: 'PREFERENCES.BETA.FEATURES.MOCK_SERVER.LABEL',
+    description: 'PREFERENCES.BETA.FEATURES.MOCK_SERVER.DESCRIPTION',
     toggle: true
   }
 ];
@@ -72,6 +70,7 @@ const BETA_FEATURES = [
 const Beta = ({ close }) => {
   const preferences = useSelector((state) => state.app.preferences);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   // Generate validation schema dynamically from beta features
   const generateValidationSchema = () => {
@@ -118,8 +117,8 @@ const Beta = ({ close }) => {
         }
       })
     )
-      .catch((err) => console.log(err) && toast.error('Failed to update beta preferences'));
-  }, [dispatch, preferences]);
+      .catch((err) => console.log(err) && toast.error(t('PREFERENCES.BETA.TOAST_SAVE_FAILED')));
+  }, [dispatch, preferences, t]);
 
   const handleSaveRef = useRef(handleSave);
   handleSaveRef.current = handleSave;
@@ -154,11 +153,11 @@ const Beta = ({ close }) => {
 
   return (
     <StyledWrapper>
-      <div className="section-header">Beta Features</div>
+      <div className="section-header">{t('PREFERENCES.BETA.TITLE')}</div>
       <form onSubmit={formik.handleSubmit}>
         <div className="mb-6">
           <p className="text-gray-500 dark:text-gray-400 mb-4 text-wrap">
-            Beta features are experimental previews that may change before full release. Try them and share feedback.
+            {t('PREFERENCES.BETA.INTRO')}
           </p>
         </div>
 
@@ -167,11 +166,11 @@ const Beta = ({ close }) => {
             <div key={feature.id} className="beta-feature-item">
               <div className="beta-feature-header">
                 <span className="beta-feature-title select-none font-medium" id={`${feature.id}-label`}>
-                  {feature.label}
+                  {t(feature.label)}
                 </span>
               </div>
               <div className="beta-feature-description text-xs text-gray-500 dark:text-gray-400 flex">
-                {feature.description}
+                {t(feature.description)}
                 {feature.toggle && (
                   <div className="ml-auto">
                     <ToggleSwitch
@@ -191,7 +190,7 @@ const Beta = ({ close }) => {
                       className="beta-feature-link"
                       onClick={() => goToTab(feature.action.tab)}
                     >
-                      <span>{feature.action.label}</span>
+                      <span>{t(feature.action.label)}</span>
                       <IconArrowRight size={14} strokeWidth={1.5} />
                     </button>
                   )}
@@ -202,7 +201,7 @@ const Beta = ({ close }) => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <span>View docs</span>
+                      <span>{t('PREFERENCES.BETA.VIEW_DOCS')}</span>
                       <IconExternalLink size={14} strokeWidth={1.5} />
                     </a>
                   )}
@@ -214,7 +213,7 @@ const Beta = ({ close }) => {
 
         {!hasAnyBetaFeatures && (
           <div className="no-features-message">
-            <p>No beta features are currently available</p>
+            <p>{t('PREFERENCES.BETA.NO_FEATURES')}</p>
           </div>
         )}
       </form>

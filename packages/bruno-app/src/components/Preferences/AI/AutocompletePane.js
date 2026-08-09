@@ -1,4 +1,5 @@
 import { IconChevronDown } from '@tabler/icons';
+import { useTranslation } from 'react-i18next';
 import ToggleSwitch from 'components/ToggleSwitch';
 import { getPlatformModifierKey } from 'utils/common/platform';
 
@@ -15,18 +16,18 @@ import { getPlatformModifierKey } from 'utils/common/platform';
 const TRIGGER_MODES = [
   {
     value: 'aggressive',
-    label: 'Aggressive',
-    description: 'Suggest after every keystroke'
+    labelKey: 'PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_MODE_AGGRESSIVE_LABEL',
+    descriptionKey: 'PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_MODE_AGGRESSIVE_DESCRIPTION'
   },
   {
     value: 'debounced',
-    label: 'Debounced',
-    description: 'Suggest after you pause typing (default)'
+    labelKey: 'PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_MODE_DEBOUNCED_LABEL',
+    descriptionKey: 'PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_MODE_DEBOUNCED_DESCRIPTION'
   },
   {
     value: 'manual',
-    label: 'Manual',
-    description: `Only on ${getPlatformModifierKey()}+\\`
+    labelKey: 'PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_MODE_MANUAL_LABEL',
+    descriptionKey: 'PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_MODE_MANUAL_DESCRIPTION'
   }
 ];
 
@@ -41,11 +42,14 @@ const AutocompletePane = ({
   onChangeModel,
   onChangeTriggerMode
 }) => {
+  const { t } = useTranslation();
+  const modifier = getPlatformModifierKey();
+
   if (!aiEnabled) {
     return (
       <div className="autocomplete-tab flex flex-col gap-3">
         <div className="ai-empty-notice px-3.5 py-3 text-xs">
-          Turn on AI in the Configuration tab to use autocomplete.
+          {t('PREFERENCES.AI.AUTOCOMPLETE.AI_DISABLED_NOTICE')}
         </div>
       </div>
     );
@@ -59,9 +63,9 @@ const AutocompletePane = ({
   // get suggestions yet.
   let blockerMessage = null;
   if (!hasConfiguredProvider) {
-    blockerMessage = 'Add a provider API key in the Configuration tab to enable autocomplete.';
+    blockerMessage = t('PREFERENCES.AI.AUTOCOMPLETE.BLOCKER_NO_PROVIDER');
   } else if (!hasUsableModel) {
-    blockerMessage = 'No models are available. Enable a model on its provider card in Configuration.';
+    blockerMessage = t('PREFERENCES.AI.AUTOCOMPLETE.BLOCKER_NO_MODEL');
   }
 
   return (
@@ -69,9 +73,9 @@ const AutocompletePane = ({
       <div className="autocomplete-card">
         <div className="autocomplete-header flex items-center justify-between gap-3 px-3.5 py-3">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <span className="text-[12.5px] font-semibold">Inline Autocomplete</span>
+            <span className="text-[12.5px] font-semibold">{t('PREFERENCES.AI.AUTOCOMPLETE.TITLE')}</span>
             <span className="autocomplete-sub text-[11px]">
-              Ghost-text suggestions in Pre-Request, Post-Response, and Tests scripts
+              {t('PREFERENCES.AI.AUTOCOMPLETE.SUBTITLE')}
             </span>
           </div>
           <ToggleSwitch
@@ -92,11 +96,11 @@ const AutocompletePane = ({
 
         <div className="autocomplete-row flex items-center justify-between gap-3 px-3.5 py-3">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <span className="text-[11.5px] font-medium">Model</span>
+            <span className="text-[11.5px] font-medium">{t('PREFERENCES.AI.AUTOCOMPLETE.MODEL_LABEL')}</span>
             <span className="autocomplete-sub text-[10.5px]">
               {hasUsableModel
-                ? 'Lightweight models are recommended for speed'
-                : 'No model available yet'}
+                ? t('PREFERENCES.AI.AUTOCOMPLETE.MODEL_HINT_AVAILABLE')
+                : t('PREFERENCES.AI.AUTOCOMPLETE.MODEL_HINT_NONE')}
             </span>
           </div>
           <div className="model-select-wrap relative inline-flex items-center">
@@ -105,10 +109,10 @@ const AutocompletePane = ({
               value={model || ''}
               disabled={!isInteractive}
               onChange={(e) => onChangeModel(e.target.value)}
-              aria-label="Autocomplete model"
+              aria-label={t('PREFERENCES.AI.AUTOCOMPLETE.MODEL_ARIA_LABEL')}
               data-testid="ai-autocomplete-model-select"
             >
-              <option value="">Auto (fastest available)</option>
+              <option value="">{t('PREFERENCES.AI.AUTOCOMPLETE.MODEL_OPTION_AUTO')}</option>
               {availableModels.map((m) => (
                 <option key={m.id} value={m.id}>{m.label}</option>
               ))}
@@ -119,12 +123,12 @@ const AutocompletePane = ({
 
         <div className="autocomplete-row flex items-center justify-between gap-3 px-3.5 py-3">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <span className="text-[11.5px] font-medium">Trigger</span>
+            <span className="text-[11.5px] font-medium">{t('PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_LABEL')}</span>
             <span className="autocomplete-sub text-[10.5px]">
-              {activeTrigger?.description}
+              {activeTrigger && t(activeTrigger.descriptionKey, { modifier })}
             </span>
           </div>
-          <div className="trigger-pills inline-flex" role="radiogroup" aria-label="Trigger mode">
+          <div className="trigger-pills inline-flex" role="radiogroup" aria-label={t('PREFERENCES.AI.AUTOCOMPLETE.TRIGGER_ARIA_LABEL')}>
             {TRIGGER_MODES.map((m) => {
               const isSelected = (triggerMode || 'debounced') === m.value;
               return (
@@ -138,7 +142,7 @@ const AutocompletePane = ({
                   onClick={() => onChangeTriggerMode(m.value)}
                   data-testid={`ai-autocomplete-trigger-${m.value}`}
                 >
-                  {m.label}
+                  {t(m.labelKey)}
                 </button>
               );
             })}
@@ -147,9 +151,9 @@ const AutocompletePane = ({
 
         <div className="autocomplete-row px-3.5 py-3">
           <div className="flex flex-col gap-1">
-            <span className="text-[11.5px] font-medium">Keymap</span>
+            <span className="text-[11.5px] font-medium">{t('PREFERENCES.AI.AUTOCOMPLETE.KEYMAP_LABEL')}</span>
             <div className="autocomplete-keymap text-[10.5px]">
-              <kbd>Tab</kbd> accept · <kbd>{getPlatformModifierKey()}</kbd>+<kbd>→</kbd> accept word · <kbd>Esc</kbd> dismiss · <kbd>{getPlatformModifierKey()}</kbd>+<kbd>\</kbd> trigger
+              <kbd>Tab</kbd> {t('PREFERENCES.AI.AUTOCOMPLETE.KEYMAP_ACCEPT')} · <kbd>{modifier}</kbd>+<kbd>→</kbd> {t('PREFERENCES.AI.AUTOCOMPLETE.KEYMAP_ACCEPT_WORD')} · <kbd>Esc</kbd> {t('PREFERENCES.AI.AUTOCOMPLETE.KEYMAP_DISMISS')} · <kbd>{modifier}</kbd>+<kbd>\</kbd> {t('PREFERENCES.AI.AUTOCOMPLETE.KEYMAP_TRIGGER')}
             </div>
           </div>
         </div>

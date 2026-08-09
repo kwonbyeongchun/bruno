@@ -60,6 +60,9 @@ const initialState = {
     general: {
       defaultLocation: ''
     },
+    display: {
+      language: 'en'
+    },
     onboarding: {
       hasLaunchedBefore: false,
       hasSeenWelcomeModal: true,

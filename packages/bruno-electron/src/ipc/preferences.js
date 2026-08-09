@@ -54,6 +54,8 @@ const registerPreferencesIpc = (mainWindow) => {
   ipcMain.handle('renderer:save-preferences', async (event, preferences) => {
     try {
       await savePreferences(preferences);
+      // Rebuild the native application menu so its labels follow a language change.
+      ipcMain.emit('main:rebuild-app-menu');
     } catch (error) {
       return Promise.reject(error);
     }

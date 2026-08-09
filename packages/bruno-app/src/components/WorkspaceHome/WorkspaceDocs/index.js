@@ -9,8 +9,10 @@ import ActionIcon from 'ui/ActionIcon/index';
 import { usePersistedState } from 'hooks/usePersistedState';
 import { useTrackScroll } from 'hooks/useTrackScroll';
 import DocsEditor from 'components/Documentation/DocsEditor';
+import { useTranslation } from 'react-i18next';
 
 const WorkspaceDocs = ({ workspace }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const [isEditing, setIsEditing] = useState(false);
   const [localDocs, setLocalDocs] = useState(workspace?.docs || '');
@@ -52,17 +54,17 @@ const WorkspaceDocs = ({ workspace }) => {
 
   const onSave = async () => {
     if (!workspace) {
-      toast.error('Workspace not found');
+      toast.error(t('WELCOME.WORKSPACE_NOT_FOUND'));
       return;
     }
 
     try {
       await dispatch(saveWorkspaceDocs(workspace.uid, localDocs));
-      toast.success('Documentation saved successfully');
+      toast.success(t('WELCOME.DOCS_SAVED_SUCCESS'));
       toggleViewMode();
     } catch (error) {
       console.error('Error saving workspace docs:', error);
-      toast.error('Failed to save documentation');
+      toast.error(t('WELCOME.DOCS_SAVE_ERROR'));
     }
   };
 
@@ -77,7 +79,7 @@ const WorkspaceDocs = ({ workspace }) => {
       <div className="docs-header">
         <div className="docs-title">
           <IconFileText size={16} strokeWidth={1.5} />
-          <span>Documentation</span>
+          <span>{t('COMMON.DOCUMENTATION')}</span>
         </div>
         {hasDocs && !isEditing && (
           <ActionIcon className="edit-btn" onClick={toggleViewMode}>
@@ -107,7 +109,7 @@ const WorkspaceDocs = ({ workspace }) => {
             {isEditing && (
               <div className="editor-actions">
                 <Button onClick={onSave}>
-                  Save
+                  {t('COMMON.SAVE')}
                 </Button>
               </div>
             )}
@@ -118,17 +120,17 @@ const WorkspaceDocs = ({ workspace }) => {
               <IconFileText size={52} strokeWidth={1} />
             </div>
             <p className="empty-text">
-              Add documentation to help your team work smoothly.
+              {t('WELCOME.DOCS_EMPTY_TEXT')}
             </p>
-            <p className="empty-subtext">You can include:</p>
+            <p className="empty-subtext">{t('WELCOME.DOCS_EMPTY_SUBTEXT')}</p>
             <ul className="suggestions-list">
-              <li>Project overview</li>
-              <li>Setup instructions</li>
-              <li>Key workflows</li>
-              <li>Resources & FAQs</li>
+              <li>{t('WELCOME.DOCS_SUGGESTION_PROJECT_OVERVIEW')}</li>
+              <li>{t('WELCOME.DOCS_SUGGESTION_SETUP')}</li>
+              <li>{t('WELCOME.DOCS_SUGGESTION_WORKFLOWS')}</li>
+              <li>{t('WELCOME.DOCS_SUGGESTION_RESOURCES')}</li>
             </ul>
             <Button color="light" size="sm" icon={<IconPlus size={14} strokeWidth={1.5} />} onClick={handleAddDocumentation}>
-              Add Documentation
+              {t('WELCOME.ADD_DOCUMENTATION')}
             </Button>
           </div>
         )}

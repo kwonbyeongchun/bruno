@@ -4,36 +4,38 @@ const { BrowserWindow } = require('electron');
 const { version } = require('../../package.json');
 const aboutBruno = require('./about-bruno');
 
-const template = [
+// Builds the native application menu template. `t` is a translate function bound to the
+// language saved in preferences (see menu-i18n.js) — the main process can't use react-i18next.
+const buildMenuTemplate = (t) => [
   {
-    label: 'Collection',
+    label: t('COLLECTION'),
     submenu: [
       {
-        label: 'Open Collection',
+        label: t('OPEN_COLLECTION'),
         click() {
           ipcMain.emit('menu:open-collection');
         }
       },
       {
-        label: 'Open Recent',
+        label: t('OPEN_RECENT'),
         role: 'recentdocuments',
         visible: os.platform() == 'darwin',
         submenu: [
           {
-            label: 'Clear Recent',
+            label: t('CLEAR_RECENT'),
             role: 'clearrecentdocuments'
           }
         ]
       },
       { type: 'separator' },
       {
-        label: 'Quit',
+        label: t('QUIT'),
         click() {
           ipcMain.emit('main:start-quit-flow');
         }
       },
       {
-        label: 'Force Quit',
+        label: t('FORCE_QUIT'),
         click() {
           process.exit();
         }
@@ -41,7 +43,7 @@ const template = [
     ]
   },
   {
-    label: 'Edit',
+    label: t('EDIT'),
     submenu: [
       { role: 'undo' },
       { role: 'redo' },
@@ -56,12 +58,12 @@ const template = [
     ]
   },
   {
-    label: 'View',
+    label: t('VIEW'),
     submenu: [
       { role: 'toggledevtools' },
       { type: 'separator' },
       {
-        label: 'Actual Size',
+        label: t('ACTUAL_SIZE'),
         accelerator: 'CommandOrControl+0',
         registerAccelerator: false,
         click() {
@@ -69,7 +71,7 @@ const template = [
         }
       },
       {
-        label: 'Zoom In',
+        label: t('ZOOM_IN'),
         accelerator: 'CommandOrControl+Plus',
         registerAccelerator: false,
         click() {
@@ -77,7 +79,7 @@ const template = [
         }
       },
       {
-        label: 'Zoom Out',
+        label: t('ZOOM_OUT'),
         accelerator: 'CommandOrControl+-',
         registerAccelerator: false,
         click() {
@@ -96,7 +98,7 @@ const template = [
     role: 'help',
     submenu: [
       {
-        label: 'About Bruno',
+        label: t('ABOUT_BRUNO'),
         click: () => {
           const aboutWindow = new BrowserWindow({
             width: 350,
@@ -109,9 +111,9 @@ const template = [
           aboutWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(aboutBruno({ version }))}`);
         }
       },
-      { label: 'Documentation', click: () => ipcMain.emit('main:open-docs') }
+      { label: t('DOCUMENTATION'), click: () => ipcMain.emit('main:open-docs') }
     ]
   }
 ];
 
-module.exports = template;
+module.exports = buildMenuTemplate;

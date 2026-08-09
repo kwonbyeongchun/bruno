@@ -1,4 +1,5 @@
 import React from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import Modal from 'components/Modal';
 import { isItemAFolder } from 'utils/tabs';
 import { useDispatch } from 'react-redux';
@@ -9,6 +10,7 @@ import toast from 'react-hot-toast';
 
 const DeleteCollectionItem = ({ onClose, item, collectionUid }) => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const isFolder = isItemAFolder(item);
   const onConfirm = () => {
     dispatch(deleteItem(item.uid, collectionUid)).then(() => {
@@ -31,7 +33,7 @@ const DeleteCollectionItem = ({ onClose, item, collectionUid }) => {
       }
     }).catch((error) => {
       console.error('Error deleting item', error);
-      toast.error(error?.message || 'Error deleting item');
+      toast.error(error?.message || t('SIDEBAR.MODALS.DELETE_ERROR'));
     });
     onClose();
   };
@@ -40,14 +42,18 @@ const DeleteCollectionItem = ({ onClose, item, collectionUid }) => {
     <StyledWrapper>
       <Modal
         size="md"
-        title={`Delete ${isFolder ? 'Folder' : 'Request'}`}
-        confirmText="Delete"
+        title={t('SIDEBAR.MODALS.DELETE_ITEM_TITLE', { type: isFolder ? t('COMMON.FOLDER') : t('COMMON.REQUEST') })}
+        confirmText={t('COMMON.DELETE')}
         confirmButtonColor="danger"
         handleConfirm={onConfirm}
         handleCancel={onClose}
         dataTestId="delete-collection-item-modal"
       >
-        Are you sure you want to delete <span className="font-medium">{item.name}</span> ?
+        <Trans
+          i18nKey="SIDEBAR.MODALS.DELETE_ITEM_CONFIRM"
+          values={{ name: item.name }}
+          components={{ medium: <span className="font-medium" /> }}
+        />
       </Modal>
     </StyledWrapper>
   );

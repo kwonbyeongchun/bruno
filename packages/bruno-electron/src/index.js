@@ -33,7 +33,8 @@ if (os.platform() === 'linux') {
   app.commandLine.appendSwitch('xdg-portal-required-version', '4');
 }
 
-const menuTemplate = require('./app/menu-template');
+const buildMenuTemplate = require('./app/menu-template');
+const { getMenuTranslator } = require('./app/menu-i18n');
 const { openCollection } = require('./app/collections');
 const registerNetworkIpc = require('./ipc/network');
 const registerCollectionsIpc = require('./ipc/collection');
@@ -91,7 +92,18 @@ const contentSecurityPolicy = [
 
 setContentSecurityPolicy(contentSecurityPolicy.join(';') + ';');
 
-const menu = Menu.buildFromTemplate(menuTemplate);
+// Builds the application menu with labels translated to the saved language, and applies it.
+// Called on startup and again whenever the language preference changes so the native menu stays in sync.
+const buildAndSetApplicationMenu = () => {
+  const menu = Menu.buildFromTemplate(buildMenuTemplate(getMenuTranslator()));
+  Menu.setApplicationMenu(menu);
+  return menu;
+};
+
+ipcMain.on('main:rebuild-app-menu', () => {
+  buildAndSetApplicationMenu();
+});
+
 const isMac = process.platform === 'darwin';
 const isWindows = process.platform === 'win32';
 const isLinux = process.platform === 'linux';
@@ -222,7 +234,7 @@ app.on('ready', async () => {
       });
     });
 
-  Menu.setApplicationMenu(menu);
+  buildAndSetApplicationMenu();
   const { maximized, x, y, width, height } = loadWindowState();
   const WindowStateStore = require('./store/window-state');
   const windowStateStore = new WindowStateStore();
