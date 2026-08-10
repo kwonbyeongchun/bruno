@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   windows:
@@ -37,3 +38,11 @@ jobs:
           path: packages/bruno-electron/out/*.exe
           if-no-files-found: warn
           retention-days: 14
+
+      # On a v* tag push, publish a GitHub Release with the installer attached.
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" packages/bruno-electron/out/*.exe --title "$GITHUB_REF_NAME" --generate-notes
