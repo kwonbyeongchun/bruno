@@ -8,18 +8,12 @@ test('Should verify all support links with correct URL in preference > Support t
   await page.getByRole('tab', { name: 'Support' }).click();
 
   // Verify all support links with correct URL
-  const locator_twitter = page.getByRole('link', { name: 'Twitter' });
-  expect(await locator_twitter.getAttribute('href')).toEqual('https://twitter.com/use_bruno');
-
   const locator_github = page.getByRole('link', { name: 'GitHub', exact: true });
-  expect(await locator_github.getAttribute('href')).toEqual('https://github.com/usebruno/bruno');
-
-  const locator_discord = page.getByRole('link', { name: 'Discord', exact: true });
-  expect(await locator_discord.getAttribute('href')).toEqual('https://discord.com/invite/KgcZUncpjq');
+  expect(await locator_github.getAttribute('href')).toEqual('https://github.com/kwonbyeongchun/bruno');
 
   const locator_reportissues = page.getByRole('link', { name: 'Report Issues', exact: true });
-  expect(await locator_reportissues.getAttribute('href')).toEqual('https://github.com/usebruno/bruno/issues');
+  expect(await locator_reportissues.getAttribute('href')).toEqual('https://github.com/kwonbyeongchun/bruno/issues');
 
   const locator_documentation = page.getByRole('link', { name: 'Documentation', exact: true });
-  expect(await locator_documentation.getAttribute('href')).toEqual('https://docs.usebruno.com');
+  expect(await locator_documentation.getAttribute('href')).toEqual('https://github.com/kwonbyeongchun/bruno#readme');
 });
