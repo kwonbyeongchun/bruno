@@ -10,8 +10,8 @@ const pathFoundInVariables = (path, obj) => {
 };
 
 /**
- * Defines a custom CodeMirror mode for Bruno variables highlighting.
- * This function creates a specialized mode that can highlight both Bruno template
+ * Defines a custom CodeMirror mode for RestBee variables highlighting.
+ * This function creates a specialized mode that can highlight both RestBee template
  * variables (in the format {{variable}}) and URL path parameters (in the format /:param).
  *
  * @param {Object} _variables - The variables object containing data to validate against

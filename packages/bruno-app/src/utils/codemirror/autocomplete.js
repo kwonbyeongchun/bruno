@@ -2,7 +2,7 @@ import { mockDataFunctions } from '@usebruno/common';
 
 const CodeMirror = require('codemirror');
 
-// Static API hints - Bruno JavaScript API (subgrouped by category)
+// Static API hints - RestBee JavaScript API (subgrouped by category)
 const STATIC_API_HINTS = {
   req: [
     'req',
@@ -640,7 +640,7 @@ export const showRootHints = (cm, showHintsFor = []) => {
 };
 
 /**
- * Bruno AutoComplete Helper - Main function with context awareness
+ * RestBee AutoComplete Helper - Main function with context awareness
  * @param {Object} cm - CodeMirror instance
  * @param {Object} allVariables - All available variables
  * @param {string[]} anywordAutocompleteHints - Custom autocomplete hints
@@ -764,7 +764,7 @@ const handleKeyupForAutocomplete = (cm, event, options) => {
 };
 
 /**
- * Setup Bruno AutoComplete Helper on a CodeMirror editor
+ * Setup RestBee AutoComplete Helper on a CodeMirror editor
  * @param {Object} editor - CodeMirror editor instance
  * @param {Object} options - Configuration options
  * @returns {Function} Cleanup function

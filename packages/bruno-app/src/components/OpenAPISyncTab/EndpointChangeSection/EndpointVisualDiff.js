@@ -31,7 +31,7 @@ const openAPISectionHasChanges = (sectionKey, oldData, newData) => {
   }
 
   // For auth, only compare the mode and spec-derived fields for the active auth mode
-  // Bruno adds extra fields (pkce, credentialsId, tokenQueryKey, etc.) that don't
+  // RestBee adds extra fields (pkce, credentialsId, tokenQueryKey, etc.) that don't
   // come from the OpenAPI spec. Also, the converter generates ALL oauth2 fields
   // regardless of grant type, but the collection only stores relevant ones per flow.
   if (sectionKey === 'auth') {

@@ -300,7 +300,7 @@ const AppTitleBar = () => {
         {/* Center section: RestBee logo + text */}
         <div className="titlebar-center">
           <RestBeeLogo width={18} />
-          <span className="bruno-text">RestBee</span>
+          <span className="app-name">RestBee</span>
         </div>
 
         {/* Right section: Action buttons */}

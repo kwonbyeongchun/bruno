@@ -42,19 +42,19 @@ const getCollectionName = (format, rawData) => {
       // Fallback to root name property
       return rawData.name || 'Insomnia Collection';
     case 'bruno':
-      return rawData.name || 'Bruno Collection';
+      return rawData.name || 'RestBee Collection';
     case 'opencollection':
       return rawData.info?.name || 'OpenCollection';
     case 'wsdl':
       return 'WSDL Collection';
     case 'bruno-zip':
-      return rawData.collectionName || 'Bruno Collection';
+      return rawData.collectionName || 'RestBee Collection';
     default:
       return 'Collection';
   }
 };
 
-// Convert raw data to Bruno collection format
+// Convert raw data to RestBee collection format
 // Returns { collection, issues } where issues tracks items that were skipped or degraded
 const convertCollection = async (format, rawData, { groupingType, collectionFormat, preserveScripts } = {}) => {
   try {
@@ -179,7 +179,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
         // Show toast with copy/report actions
         showImportIssuesToast(issues);
 
-        // Log each issue to Bruno's internal console
+        // Log each issue to RestBee's internal console
         const skipped = issues.filter((i) => i.severity === 'error').length;
         const warnings = issues.filter((i) => i.severity === 'warning').length;
         const parts = [];
@@ -344,7 +344,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
                         <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
                       </p>
                       <p className="mt-1">
-                        <strong>BRU:</strong> Bruno's native file format (.bru files)
+                        <strong>BRU:</strong> Native file format (.bru files)
                       </p>
                     </Help>
                   </label>

@@ -1,4 +1,4 @@
-import Bruno from './Bruno';
+import RestBee from './RestBee';
 import GlobalStyle from '../globalStyles';
 import '../i18n';
 import Main from './Main';
@@ -9,7 +9,7 @@ export default function App() {
       <main>
         <Main>
           <GlobalStyle />
-          <Bruno />
+          <RestBee />
         </Main>
       </main>
     </div>

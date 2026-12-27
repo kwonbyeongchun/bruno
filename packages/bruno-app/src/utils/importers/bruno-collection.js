@@ -18,13 +18,13 @@ export const processBrunoCollection = async (jsonData) => {
     await validateSchema(collection);
     return collection;
   } catch (err) {
-    console.error('Error processing Bruno collection:', err);
+    console.error('Error processing RestBee collection:', err);
     throw new BrunoError('Import collection failed');
   }
 };
 
 export const isBrunoCollection = (data) => {
-  // Check for Bruno collection format
+  // Check for RestBee collection format
   if (typeof data !== 'object' || data === null) {
     return false;
   }

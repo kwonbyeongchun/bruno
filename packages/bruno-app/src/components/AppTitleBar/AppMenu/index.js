@@ -124,7 +124,7 @@ const AppMenu = () => {
       submenu: [
         {
           id: 'about',
-          label: t('MENU.ABOUT_BRUNO'),
+          label: t('MENU.ABOUT_APP'),
           onClick: () => ipcRenderer?.invoke('renderer:open-about')
         },
         {

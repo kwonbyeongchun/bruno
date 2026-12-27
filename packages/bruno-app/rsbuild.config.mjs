@@ -67,7 +67,7 @@ export default defineConfig({
         splitChunks: {
           cacheGroups: {
             // CodeMirror's modes/addons/themes + codemirror-graphql are all
-            // required upfront (pages/Bruno/index.js) but rarely change —
+            // required upfront (pages/RestBee/index.js) but rarely change —
             // pulling them into their own initial chunk lets the browser
             // fetch it in parallel with the main bundle instead of inflating
             // one monolithic file.

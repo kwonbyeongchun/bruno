@@ -5,8 +5,6 @@
         "DOCUMENTATION": "Documentation",
         "REPORT_ISSUES": "Report Issues",
         "GITHUB": "GitHub",
-        "DISCORD": "Discord",
-        "TWITTER": "Twitter",
         "CREATE": "Create",
         "OPEN": "Open",
         "IMPORT": "Import",
@@ -46,7 +44,7 @@
         "REQUEST": "Request"
     },
     "WELCOME": {
-        "ABOUT_BRUNO": "Opensource IDE for exploring and testing APIs",
+        "ABOUT_APP": "Opensource IDE for exploring and testing APIs",
         "LINKS": "Links",
         "CREATE_COLLECTION": "Create Collection",
         "OPEN_COLLECTION": "Open Collection",
@@ -128,7 +126,7 @@
         "CREATE_COLLECTION_DESC": "Start fresh with a new API collection",
         "IMPORT_COLLECTION_DESC": "Bring in Postman, OpenAPI/Swagger, or Insomnia",
         "OPEN_EXISTING_COLLECTION": "Open existing collection",
-        "OPEN_EXISTING_COLLECTION_DESC": "Open a Bruno collection from your filesystem",
+        "OPEN_EXISTING_COLLECTION_DESC": "Open a RestBee collection from your filesystem",
         "GET_STARTED_WITH_REQUEST": "Get started with a request",
         "GET_STARTED_WITH_REQUEST_DESC": "Jump right in with a new HTTP request"
     },
@@ -150,7 +148,7 @@
         "ZOOM_OUT": "Zoom Out",
         "FULL_SCREEN": "Full Screen",
         "HELP": "Help",
-        "ABOUT_BRUNO": "About RestBee",
+        "ABOUT_APP": "About RestBee",
         "MENU": "Menu",
         "UNTITLED_WORKSPACE": "Untitled Workspace",
         "SWITCHED_TO_WORKSPACE": "Switched to {{name}}",
@@ -243,7 +241,7 @@
             "CREATE_FILE_FORMAT": "File Format",
             "CREATE_FILE_FORMAT_HELP": "Choose the file format for storing requests in this collection.",
             "CREATE_FILE_FORMAT_YAML_DESC": "Industry-standard YAML format (.yml files)",
-            "CREATE_FILE_FORMAT_BRU_DESC": "Bruno's native file format (.bru files)",
+            "CREATE_FILE_FORMAT_BRU_DESC": "Native file format (.bru files)",
             "REMOVE_NOT_FOUND": "Collection not found",
             "REMOVE_SUCCESS": "Collection removed from workspace",
             "REMOVE_ERROR": "An error occurred while removing the collection",
@@ -277,7 +275,7 @@
             "EXPORT_POSTMAN_REPLACE": "Replace",
             "EXPORT_POSTMAN_EXPORT": "Export",
             "EXPORT_POSTMAN_PRESERVE_SCRIPTS": "Preserve scripts",
-            "EXPORT_POSTMAN_PRESERVE_SCRIPTS_DESC": "Export Bruno scripts without translating them.",
+            "EXPORT_POSTMAN_PRESERVE_SCRIPTS_DESC": "Export RestBee scripts without translating them.",
             "DELETE_NOT_FOUND": "Collection or workspace not found",
             "DELETE_SUCCESS": "Deleted \"{{name}}\" collection",
             "DELETE_ERROR": "An error occurred while deleting the collection",
@@ -292,7 +290,7 @@
             "VALIDATION_MIN_LENGTH": "must be at least 1 character",
             "VALIDATION_MAX_LENGTH": "must be 255 characters or less",
             "VALIDATION_NAME_REQUIRED": "name is required",
-            "RESERVED_NAMES": "The file names \"collection\" and \"folder\" are reserved in bruno",
+            "RESERVED_NAMES": "The file names \"collection\" and \"folder\" are reserved in RestBee",
             "SHOW_FILESYSTEM_NAME": "Show Filesystem Name",
             "HIDE_FILESYSTEM_NAME": "Hide Filesystem Name",
             "FILE_NAME": "File Name",
@@ -314,7 +312,7 @@
             "NEW_REQUEST_CURL_COMMAND_PLACEHOLDER": "Enter cURL request here..",
             "FROM_CURL": "From cURL",
             "NEW_FOLDER_DIRNAME_REQUIRED": "foldername is required",
-            "NEW_FOLDER_RESERVED_ENV": "The folder name \"environments\" at the root of the collection is reserved in bruno",
+            "NEW_FOLDER_RESERVED_ENV": "The folder name \"environments\" at the root of the collection is reserved in RestBee",
             "NEW_FOLDER_SUCCESS": "New folder created!",
             "NEW_FOLDER_ERROR": "An error occurred while adding the folder",
             "RENAME_ERROR": "An error occurred while renaming",
@@ -332,7 +330,7 @@
             "IGNORE_CONFIRM_BUTTON": "Ignore",
             "IGNORE_BODY": "Ignoring <medium>{{name}}</medium> will hide it from this {{collectionType}} collection by adding it to the <medium>ignore</medium> list in <medium>{{configFileName}}</medium>. The folder and its files are not deleted. To restore it later, remove the entry from the <medium>ignore</medium> list in <medium>{{configFileName}}</medium>.",
             "IGNORE_COLLECTION_TYPE_YAML": "opencollection (YAML)",
-            "IGNORE_COLLECTION_TYPE_JSON": "Bruno (JSON)",
+            "IGNORE_COLLECTION_TYPE_JSON": "BRU (JSON)",
             "RUN_ITEM_TITLE": "Collection Runner",
             "RUN_ITEM_REQUEST_COUNT": "({{count}} requests)",
             "RUN_ITEM_FOLDER_DESC": "This will only run the requests in this folder.",
@@ -664,7 +662,7 @@
                 "RESET_ZOOM": "Reset Zoom",
                 "OPEN_IN_TERMINAL": "Open in Terminal",
                 "OPEN_PREFERENCES": "Open Preferences",
-                "CLOSE_BRUNO": "Close RestBee"
+                "CLOSE_APP": "Close RestBee"
             }
         }
     }

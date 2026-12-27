@@ -1,4 +1,4 @@
-// Nord Theme for Bruno
+// Nord Theme for RestBee
 // https://www.nordtheme.com/
 //
 // Polar Night: nord0-nord3 (#2e3440, #3b4252, #434c5e, #4c566a)

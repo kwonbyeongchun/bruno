@@ -1832,7 +1832,7 @@ const DEFAULT_APP_STARTER = `<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h2>Hello from a Bruno app</h2>
+  <h2>Hello from a RestBee app</h2>
   <p>This app can list request in the collection.</p>
   <button id="refresh">List requests</button>
   <pre id="out">click "List requests"</pre>
@@ -2821,7 +2821,7 @@ export const ignoreFolder = (itemUid, collectionUid) => (dispatch, getState) => 
  *
  * @param {string} uid - The unique identifier for the scratch collection
  * @param {string} pathname - The filesystem path to the scratch collection
- * @param {Object} brunoConfig - The Bruno configuration object for the collection
+ * @param {Object} brunoConfig - The RestBee configuration object for the collection
  * @returns {Promise} Resolves when the collection is created, rejects on error
  */
 export const openScratchCollectionEvent = (uid, pathname, brunoConfig) => (dispatch, getState) => {

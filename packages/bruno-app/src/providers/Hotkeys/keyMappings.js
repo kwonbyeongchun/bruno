@@ -77,7 +77,7 @@ export const KEY_BINDING_SECTIONS = [
     get heading() { return i18n.t('PREFERENCES.KEYBINDINGS.SECTIONS.OTHERS'); },
     bindings: {
       openPreferences: { mac: 'command+bind+,', windows: 'ctrl+bind+,', get name() { return i18n.t('PREFERENCES.KEYBINDINGS.COMMANDS.OPEN_PREFERENCES'); } }, // D
-      closeBruno: { mac: 'command+bind+q', windows: 'ctrl+bind+shift+bind+q', get name() { return i18n.t('PREFERENCES.KEYBINDINGS.COMMANDS.CLOSE_BRUNO'); } } // D
+      closeBruno: { mac: 'command+bind+q', windows: 'ctrl+bind+shift+bind+q', get name() { return i18n.t('PREFERENCES.KEYBINDINGS.COMMANDS.CLOSE_APP'); } } // D
     }
   }
 ];

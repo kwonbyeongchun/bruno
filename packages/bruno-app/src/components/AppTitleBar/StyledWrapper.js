@@ -78,7 +78,7 @@ const Wrapper = styled.div`
     }
   }
 
-  /* Center section - Bruno branding */
+  /* Center section - RestBee branding */
   .titlebar-center {
     position: absolute;
     left: 50%;
@@ -88,7 +88,7 @@ const Wrapper = styled.div`
     gap: 6px;
     pointer-events: none;
 
-    .bruno-text {
+    .app-name {
       font-size: 13px;
       font-weight: 600;
       color: ${(props) => props.theme.text};

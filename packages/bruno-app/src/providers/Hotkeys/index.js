@@ -440,7 +440,7 @@ export const HotkeysProvider = (props) => {
     };
   }, [userKeyBindings, keybindingsEnabled]);
 
-  // Close Bruno
+  // Close RestBee
   useEffect(() => {
     bindAction('closeBruno', () => {
       window.close();

@@ -2,7 +2,7 @@
  * CodeMirror setup — modes, addons, themes.
  *
  * This module is imported by CodeEditor so it only loads when an editor first
- * mounts, not at app startup. Keeping it here (rather than in Bruno/index.js)
+ * mounts, not at app startup. Keeping it here (rather than in RestBee/index.js)
  * means it stays out of the initial bundle and doesn't block first paint.
  */
 
@@ -66,7 +66,7 @@ require('codemirror-graphql/jump');
 require('codemirror-graphql/lint');
 require('codemirror-graphql/mode');
 
-// Bruno-specific utilities
+// RestBee-specific utilities
 require('utils/codemirror/brunoVarInfo');
 require('utils/codemirror/javascript-lint');
 require('utils/codemirror/autocomplete');

@@ -13,7 +13,7 @@ import StyledWrapper from './StyledWrapper';
  * Determines the source of a script error (request, folder, or collection)
  * based on the filePath from the error context.
  *
- * Bruno executes scripts at three levels in order: collection -> folder -> request.
+ * RestBee executes scripts at three levels in order: collection -> folder -> request.
  * When an error occurs, the filePath tells us which level it came from:
  *
  *   filePath: "echo json.bru"          -> request-level  -> { sourceType: 'request',    label: 'Request' }

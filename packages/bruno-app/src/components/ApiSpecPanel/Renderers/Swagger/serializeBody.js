@@ -22,7 +22,7 @@ export const UNSUPPORTED_BODY_TYPE_CODE = 'UNSUPPORTED_BODY_TYPE';
 
 // Mapping from Web API class name (the raw detected type) to the user-facing
 // subject used in the error message. SwaggerUI itself supports these body
-// types fine; the limitation is Bruno's renderer↔main IPC bridge, not Swagger.
+// types fine; the limitation is RestBee's renderer↔main IPC bridge, not Swagger.
 const BODY_TYPE_LABEL_MAP = {
   File: 'File upload',
   Blob: 'Binary file upload',

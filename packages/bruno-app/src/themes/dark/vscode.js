@@ -1,4 +1,4 @@
-// VS Code Dark+ Theme for Bruno
+// VS Code Dark+ Theme for RestBee
 // Based on the default Visual Studio Code Dark+ theme
 
 import { rgba } from 'polished';

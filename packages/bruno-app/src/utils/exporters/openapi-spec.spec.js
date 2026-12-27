@@ -811,7 +811,7 @@ describe('exportApiSpec - multi-environment servers', () => {
 
     const { content } = exportApiSpec({ variables, items, name: 'Test API', environments });
 
-    // Both should appear as separate server entries (each maps to a Bruno environment on import)
+    // Both should appear as separate server entries (each maps to a RestBee environment on import)
     expect(content).toContain('description: Production');
     expect(content).toContain('description: Staging');
   });

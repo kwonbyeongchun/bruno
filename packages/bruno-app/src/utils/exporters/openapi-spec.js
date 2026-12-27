@@ -53,7 +53,7 @@ export const exportApiSpec = ({ variables, items, name, environments }) => {
 
   // Collect all baseUrl sources: collection variables + each environment
   // Each source becomes a self-contained server entry in the OpenAPI spec.
-  // On import, each server entry maps to a separate Bruno environment.
+  // On import, each server entry maps to a separate RestBee environment.
   const baseUrlSources = [];
 
   // Add collection-level baseUrl if present
@@ -182,7 +182,7 @@ export const exportApiSpec = ({ variables, items, name, environments }) => {
           required: header?.enabled,
           example: header?.value
         })),
-        // Path params from the params array (have values from Bruno)
+        // Path params from the params array (have values from RestBee)
         ...params?.filter((p) => p?.type === 'path').map((param) => ({
           name: param?.name,
           in: 'path',

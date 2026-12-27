@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /*
- * Shared transport for Bruno apps that run inside an Electron <webview>:
+ * Shared transport for RestBee apps that run inside an Electron <webview>:
  *   host  -> guest : webview.executeJavaScript(`window.__brunoReceive(<json>)`)
  *   guest -> host  : console.log(SENTINEL + json), surfaced via 'console-message'
  *

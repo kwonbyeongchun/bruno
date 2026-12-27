@@ -5,8 +5,6 @@
         "DOCUMENTATION": "문서",
         "REPORT_ISSUES": "이슈 신고",
         "GITHUB": "GitHub",
-        "DISCORD": "Discord",
-        "TWITTER": "Twitter",
         "CREATE": "만들기",
         "OPEN": "열기",
         "IMPORT": "가져오기",
@@ -46,7 +44,7 @@
         "REQUEST": "요청"
     },
     "WELCOME": {
-        "ABOUT_BRUNO": "API를 탐색하고 테스트하기 위한 오픈소스 IDE",
+        "ABOUT_APP": "API를 탐색하고 테스트하기 위한 오픈소스 IDE",
         "LINKS": "링크",
         "CREATE_COLLECTION": "컬렉션 만들기",
         "OPEN_COLLECTION": "컬렉션 열기",
@@ -128,7 +126,7 @@
         "CREATE_COLLECTION_DESC": "새 API 컬렉션으로 새롭게 시작하세요",
         "IMPORT_COLLECTION_DESC": "Postman, OpenAPI/Swagger 또는 Insomnia에서 가져오기",
         "OPEN_EXISTING_COLLECTION": "기존 컬렉션 열기",
-        "OPEN_EXISTING_COLLECTION_DESC": "파일 시스템에서 Bruno 컬렉션을 엽니다",
+        "OPEN_EXISTING_COLLECTION_DESC": "파일 시스템에서 RestBee 컬렉션을 엽니다",
         "GET_STARTED_WITH_REQUEST": "요청으로 시작하기",
         "GET_STARTED_WITH_REQUEST_DESC": "새 HTTP 요청으로 바로 시작하세요"
     },
@@ -150,7 +148,7 @@
         "ZOOM_OUT": "축소",
         "FULL_SCREEN": "전체 화면",
         "HELP": "도움말",
-        "ABOUT_BRUNO": "RestBee 정보",
+        "ABOUT_APP": "RestBee 정보",
         "MENU": "메뉴",
         "UNTITLED_WORKSPACE": "제목 없는 워크스페이스",
         "SWITCHED_TO_WORKSPACE": "{{name}}(으)로 전환했습니다",
@@ -243,7 +241,7 @@
             "CREATE_FILE_FORMAT": "파일 형식",
             "CREATE_FILE_FORMAT_HELP": "이 컬렉션의 요청을 저장할 파일 형식을 선택하세요.",
             "CREATE_FILE_FORMAT_YAML_DESC": "업계 표준 YAML 형식 (.yml 파일)",
-            "CREATE_FILE_FORMAT_BRU_DESC": "Bruno 고유 파일 형식 (.bru 파일)",
+            "CREATE_FILE_FORMAT_BRU_DESC": "고유 파일 형식 (.bru 파일)",
             "REMOVE_NOT_FOUND": "컬렉션을 찾을 수 없습니다",
             "REMOVE_SUCCESS": "워크스페이스에서 컬렉션이 제거되었습니다",
             "REMOVE_ERROR": "컬렉션을 제거하는 중 오류가 발생했습니다",
@@ -277,7 +275,7 @@
             "EXPORT_POSTMAN_REPLACE": "덮어쓰기",
             "EXPORT_POSTMAN_EXPORT": "내보내기",
             "EXPORT_POSTMAN_PRESERVE_SCRIPTS": "스크립트 유지",
-            "EXPORT_POSTMAN_PRESERVE_SCRIPTS_DESC": "Bruno 스크립트를 변환하지 않고 그대로 내보냅니다.",
+            "EXPORT_POSTMAN_PRESERVE_SCRIPTS_DESC": "RestBee 스크립트를 변환하지 않고 그대로 내보냅니다.",
             "DELETE_NOT_FOUND": "컬렉션 또는 워크스페이스를 찾을 수 없습니다",
             "DELETE_SUCCESS": "\"{{name}}\" 컬렉션을 삭제했습니다",
             "DELETE_ERROR": "컬렉션을 삭제하는 중 오류가 발생했습니다",
@@ -292,7 +290,7 @@
             "VALIDATION_MIN_LENGTH": "최소 1자 이상이어야 합니다",
             "VALIDATION_MAX_LENGTH": "255자 이하여야 합니다",
             "VALIDATION_NAME_REQUIRED": "이름은 필수 항목입니다",
-            "RESERVED_NAMES": "\"collection\" 및 \"folder\"는 bruno에서 예약된 파일 이름입니다",
+            "RESERVED_NAMES": "\"collection\" 및 \"folder\"는 RestBee에서 예약된 파일 이름입니다",
             "SHOW_FILESYSTEM_NAME": "파일 시스템 이름 표시",
             "HIDE_FILESYSTEM_NAME": "파일 시스템 이름 숨기기",
             "FILE_NAME": "파일 이름",
@@ -314,7 +312,7 @@
             "NEW_REQUEST_CURL_COMMAND_PLACEHOLDER": "여기에 cURL 요청을 입력하세요..",
             "FROM_CURL": "cURL에서",
             "NEW_FOLDER_DIRNAME_REQUIRED": "폴더 이름은 필수 항목입니다",
-            "NEW_FOLDER_RESERVED_ENV": "컬렉션 최상위의 \"environments\" 폴더 이름은 bruno에서 예약되어 있습니다",
+            "NEW_FOLDER_RESERVED_ENV": "컬렉션 최상위의 \"environments\" 폴더 이름은 RestBee에서 예약되어 있습니다",
             "NEW_FOLDER_SUCCESS": "새 폴더를 만들었습니다!",
             "NEW_FOLDER_ERROR": "폴더를 추가하는 중 오류가 발생했습니다",
             "RENAME_ERROR": "이름을 변경하는 중 오류가 발생했습니다",
@@ -332,7 +330,7 @@
             "IGNORE_CONFIRM_BUTTON": "무시",
             "IGNORE_BODY": "<medium>{{name}}</medium>을(를) 무시하면 <medium>{{configFileName}}</medium> 파일의 <medium>ignore</medium> 목록에 추가되어 이 {{collectionType}} 컬렉션에서 숨겨집니다. 폴더와 파일은 삭제되지 않습니다. 나중에 복원하려면 <medium>{{configFileName}}</medium> 파일의 <medium>ignore</medium> 목록에서 해당 항목을 제거하세요.",
             "IGNORE_COLLECTION_TYPE_YAML": "opencollection (YAML)",
-            "IGNORE_COLLECTION_TYPE_JSON": "Bruno (JSON)",
+            "IGNORE_COLLECTION_TYPE_JSON": "BRU (JSON)",
             "RUN_ITEM_TITLE": "컬렉션 러너",
             "RUN_ITEM_REQUEST_COUNT": "(요청 {{count}}개)",
             "RUN_ITEM_FOLDER_DESC": "이 폴더에 있는 요청만 실행합니다.",
@@ -664,7 +662,7 @@
                 "RESET_ZOOM": "확대/축소 초기화",
                 "OPEN_IN_TERMINAL": "터미널에서 열기",
                 "OPEN_PREFERENCES": "환경설정 열기",
-                "CLOSE_BRUNO": "RestBee 종료"
+                "CLOSE_APP": "RestBee 종료"
             }
         }
     }

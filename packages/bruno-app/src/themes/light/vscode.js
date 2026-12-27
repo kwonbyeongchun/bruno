@@ -1,4 +1,4 @@
-// VS Code Light+ Theme for Bruno
+// VS Code Light+ Theme for RestBee
 // Based on the default Visual Studio Code Light+ theme
 import { rgba } from 'polished';
 

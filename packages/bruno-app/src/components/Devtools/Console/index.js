@@ -56,7 +56,7 @@ const isPlainObject = (obj) => {
   return proto === null || proto === Object.prototype;
 };
 
-// Helper function to transform Bruno special types back to readable format
+// Helper function to transform RestBee special types back to readable format
 // Extracted outside component to avoid recreation on every render
 const transformBrunoTypes = (obj, seen = new WeakSet()) => {
   if (typeof obj !== 'object' || obj === null) {
@@ -69,7 +69,7 @@ const transformBrunoTypes = (obj, seen = new WeakSet()) => {
   }
   seen.add(obj);
 
-  // Handle Bruno special types
+  // Handle RestBee special types
   if (obj.__brunoType) {
     switch (obj.__brunoType) {
       case 'Set':
@@ -121,7 +121,7 @@ const transformBrunoTypes = (obj, seen = new WeakSet()) => {
   return transformed;
 };
 
-// Helper to get metadata about Bruno types for display purposes
+// Helper to get metadata about RestBee types for display purposes
 const getBrunoTypeMetadata = (obj) => {
   if (typeof obj !== 'object' || obj === null) {
     return {};

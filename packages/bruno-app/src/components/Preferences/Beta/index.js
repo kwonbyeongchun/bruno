@@ -44,8 +44,7 @@ const BETA_FEATURES = [
     id: BETA_FEATURE_IDS.AI_ASSISTANT,
     label: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.LABEL',
     description: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.DESCRIPTION',
-    action: { label: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.ACTION', tab: 'ai' },
-    docsUrl: 'https://link.usebruno.com/docs/ai'
+    action: { label: 'PREFERENCES.BETA.FEATURES.AI_ASSISTANT.ACTION', tab: 'ai' }
   },
   {
     id: BETA_FEATURE_IDS.FILE_CACHE,
@@ -56,8 +55,7 @@ const BETA_FEATURES = [
   {
     id: BETA_FEATURE_IDS.AKAMAI_EDGEGRID,
     label: 'PREFERENCES.BETA.FEATURES.AKAMAI_EDGEGRID.LABEL',
-    description: 'PREFERENCES.BETA.FEATURES.AKAMAI_EDGEGRID.DESCRIPTION',
-    docsUrl: 'https://link.usebruno.com/docs/auth'
+    description: 'PREFERENCES.BETA.FEATURES.AKAMAI_EDGEGRID.DESCRIPTION'
   },
   {
     id: BETA_FEATURE_IDS.MOCK_SERVER,

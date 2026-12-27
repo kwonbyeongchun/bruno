@@ -22,7 +22,7 @@ const GlobalStyle = createGlobalStyle`
   }
 `;
 
-// One toolbar entry per registered Bruno theme (light group first, then dark).
+// One toolbar entry per registered RestBee theme (light group first, then dark).
 const themeItems = Object.values(themeRegistry).map((t) => ({ value: t.id, title: t.name }));
 
 /** @type { import('@storybook/react').Preview } */
@@ -43,7 +43,7 @@ const preview = {
   },
   globalTypes: {
     theme: {
-      description: 'Bruno theme',
+      description: 'RestBee theme',
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',

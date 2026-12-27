@@ -2,7 +2,7 @@
  * Telemetry in bruno is just an anonymous visit counter (triggered once per day).
  * The only details shared are:
  *      - OS (ex: mac, windows, linux)
- *      - Bruno Version (ex: 1.3.0)
+ *      - RestBee Version (ex: 1.3.0)
  * We don't track usage analytics / micro-interactions / crash logs / anything else.
  */
 

@@ -139,7 +139,7 @@ const GenerateDocumentation = ({ onClose, collectionUid }) => {
         bruno: {
           ...openCollection.extensions?.bruno,
           exportedAt: new Date().toISOString(),
-          exportedUsing: version ? `Bruno/${version}` : 'Bruno'
+          exportedUsing: version ? `RestBee/${version}` : 'RestBee'
         }
       };
 
@@ -231,7 +231,7 @@ const GenerateDocumentation = ({ onClose, collectionUid }) => {
               </div>
 
               <p className="note m-0">
-                The generated file loads Bruno's JavaScript and CSS files from a CDN, which requires an internet connection.
+                The generated file loads JavaScript and CSS files from a CDN, which requires an internet connection.
               </p>
             </div>
           )}

@@ -536,7 +536,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                                 <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
                               </p>
                               <p className="mt-1">
-                                <strong>BRU:</strong> Bruno's native file format (.bru files)
+                                <strong>BRU:</strong> Native file format (.bru files)
                               </p>
                             </Help>
                           </label>
@@ -633,7 +633,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                           <div className="new-folder-header">
                             <IconFolder size={16} strokeWidth={1.5} />
                             <label className="new-folder-header-label">
-                              {showFilesystemName ? 'New Folder name (in bruno)' : 'New Folder name'}
+                              {showFilesystemName ? 'New Folder name (in RestBee)' : 'New Folder name'}
                             </label>
                           </div>
                           <div className="new-folder-input-row">
