@@ -116,7 +116,7 @@ renderer mounts
 did-finish-load (independent, from Chromium):                     [index.js]
   -> wraps webContents.send with a safeStringify/safeParse JSON roundtrip
   -> send main:app-loaded
-     -> renderer sink sets data-app-state="loaded"        [pages/Bruno/index.js, NOT useIpcEvents.js]
+     -> renderer sink sets data-app-state="loaded"        [pages/RestBee/index.js, NOT useIpcEvents.js]
 ```
 
 ## IPC race-condition pattern

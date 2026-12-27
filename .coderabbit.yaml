@@ -25,7 +25,7 @@ reviews:
   path_instructions:
     - path: '**/*'
       instructions: |
-        Bruno is a cross-platform Electron desktop app that runs on macOS, Windows, and Linux. Ensure that all code is OS-agnostic:
+        RestBee is a cross-platform Electron desktop app that runs on macOS, Windows, and Linux. Ensure that all code is OS-agnostic:
         - File paths must use `path.join()` or `path.resolve()` instead of hardcoded `/` or `\\` separators
         - Never assume case-sensitive or case-insensitive filesystems
         - Use `os.homedir()`, `app.getPath()`, or environment-appropriate APIs instead of hardcoded paths like `/home/`, `C:\\Users\\`, or `~/`

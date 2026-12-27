@@ -37,7 +37,7 @@ const portRegex = /Local:\s+http:\/\/localhost:(\d+)/;
  
 const ansiRegex = /\x1b\[[0-9;]*m/g;
 
-console.log(`\n${colors.bright}${colors.yellow}🚀 Starting Bruno development environment...${colors.reset}\n`);
+console.log(`\n${colors.bright}${colors.yellow}🚀 Starting RestBee development environment...${colors.reset}\n`);
 
 // Start the rsbuild dev server
 const webProcess = spawn('npm', ['run', 'dev'], {

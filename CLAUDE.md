@@ -2,9 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## What Bruno is
+## What RestBee is
 
-Bruno is an offline-only, Git-friendly desktop API client (an Electron + React app) plus a CLI. Collections are stored as plain files on disk using Bruno's own markup language, **Bru** (`.bru` files) — there is no cloud sync. The same collection-processing core runs in three hosts: the Electron desktop app, the `bru` CLI, and (partially) the browser build.
+RestBee is an offline-only, Git-friendly desktop API client (an Electron + React app) plus a CLI. Collections are stored as plain files on disk using RestBee's own markup language, **Bru** (`.bru` files) — there is no cloud sync. The same collection-processing core runs in three hosts: the Electron desktop app, the `bru` CLI, and (partially) the browser build.
 
 ## Repository layout
 
@@ -22,7 +22,7 @@ Shared libraries (each is an independent workspace, many are separately publishe
 - `bruno-filestore` — format-agnostic read/write layer for requests/collections/folders/environments (currently `.bru`, with yaml migration paths).
 - `bruno-js` — the script/test/vars/assert **sandbox runtimes** executed around a request.
 - `bruno-query` — deep-navigation query helper (e.g. `get(data, '..items.amount')`) used in scripting/response queries.
-- `bruno-converters` — import from Postman/Insomnia/OpenAPI etc. into a Bruno collection.
+- `bruno-converters` — import from Postman/Insomnia/OpenAPI etc. into a RestBee collection.
 - `bruno-requests`, `bruno-common` — shared request helpers and utilities used across app/electron/cli.
 - `bruno-sqlite` — SQLite data layer (cookies, history, etc). Migrations authored as `.ts`, statements as `.sql`; `@usebruno/sqlite/node` runs in main, `@usebruno/sqlite/web` exposes React Query hooks over IPC.
 - `bruno-toml`, `bruno-graphql-docs` — TOML support and GraphQL docs generation.
