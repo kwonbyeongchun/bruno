@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import get from 'lodash/get';
 import toast from 'react-hot-toast';
-import Bruno from 'components/Bruno';
+import RestBeeLogo from 'components/RestBeeLogo';
 import Button from 'ui/Button';
 import { useTheme } from 'providers/Theme';
 import { browseDirectory } from 'providers/ReduxStore/slices/collections/actions';
@@ -106,7 +106,7 @@ const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpe
       <div className="welcome-card">
         <div className="welcome-header">
           <div className="logo-container">
-            <Bruno width={48} />
+            <RestBeeLogo width={48} />
           </div>
           <h1 className="welcome-heading">
             {step === 1 ? t('WELCOME.HEADING_WELCOME') : step === 4 ? t('WELCOME.HEADING_READY') : t('WELCOME.HEADING_SETUP')}

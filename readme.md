@@ -1,3 +1,5 @@
+> **RestBee** is an unofficial fork of [Bruno](https://github.com/usebruno/bruno) with a Korean UI. It is not affiliated with or endorsed by the Bruno project. The original README follows.
+
 <br />
 <img src="assets/images/logo-transparent.png" width="80"/>
 

@@ -41,7 +41,7 @@ export default defineConfig({
     ]
   },
   html: {
-    title: 'Bruno'
+    title: 'RestBee'
   },
   tools: {
     rspack: {

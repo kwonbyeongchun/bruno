@@ -20,7 +20,7 @@ const translations = {
     ACTUAL_SIZE: 'Actual Size',
     ZOOM_IN: 'Zoom In',
     ZOOM_OUT: 'Zoom Out',
-    ABOUT_BRUNO: 'About Bruno',
+    ABOUT_BRUNO: 'About RestBee',
     DOCUMENTATION: 'Documentation'
   },
   ko: {
@@ -35,7 +35,7 @@ const translations = {
     ACTUAL_SIZE: '실제 크기',
     ZOOM_IN: '확대',
     ZOOM_OUT: '축소',
-    ABOUT_BRUNO: 'Bruno 정보',
+    ABOUT_BRUNO: 'RestBee 정보',
     DOCUMENTATION: '문서'
   }
 };

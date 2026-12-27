@@ -30,11 +30,23 @@ jobs:
       - name: Build Electron distribution
         run: node ./scripts/build-electron.js
 
+      # Unsigned on purpose: the Microsoft Store signs it after certification.
+      - name: Build Microsoft Store package
+        run: npm run dist:appx --workspace=packages/bruno-electron
+
+      - name: Upload Store package
+        uses: actions/upload-artifact@v6
+        with:
+          name: restbee-store-package
+          path: packages/bruno-electron/out/*.appx
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload installer
         uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
-          name: bruno-windows-installer
+          name: restbee-windows-installer
           path: packages/bruno-electron/out/*.exe
           if-no-files-found: warn
           retention-days: 14

@@ -33,7 +33,7 @@ const ErrorInfoTab = ({ error }) => {
 - **Timestamp**: ${formatTimestamp(error.timestamp)}
 
 ### Environment
-- **Bruno Version**: ${version}
+- **RestBee Version**: ${version}
 - **OS**: ${platformLib.os.family} ${platformLib.os.version || ''}
 - **Browser**: ${platformLib.name} ${platformLib.version || ''}
 

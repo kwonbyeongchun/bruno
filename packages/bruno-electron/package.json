@@ -1,21 +1,23 @@
 {
   "version": "2.0.0",
   "name": "bruno",
-  "description": "Opensource API Client for Exploring and Testing APIs",
-  "homepage": "https://www.usebruno.com",
+  "productName": "RestBee",
+  "description": "Open source API client for exploring and testing APIs. Unofficial fork of Bruno.",
+  "homepage": "https://github.com/kwonbyeongchun/bruno",
   "repository": {
     "type": "git",
-    "url": "https://github.com/usebruno/bruno.git"
+    "url": "https://github.com/kwonbyeongchun/bruno.git"
   },
   "private": true,
   "main": "src/index.js",
-  "author": "Anoop M D <anoop.md1421@gmail.com> (https://helloanoop.com/)",
+  "author": "RestBee",
   "scripts": {
     "clean": "rimraf dist",
     "dev": "electron .",
     "debug": "electron . --inspect=9229",
     "dist:mac": "electron-builder --mac --config electron-builder-config.js",
     "dist:win": "electron-builder --win --config electron-builder-config.js",
+    "dist:appx": "electron-builder --win appx --x64 --config electron-builder-config.js",
     "dist:linux": "electron-builder --linux AppImage --config electron-builder-config.js",
     "dist:deb": "electron-builder --linux deb --config electron-builder-config.js",
     "dist:rpm": "electron-builder --linux rpm --config electron-builder-config.js",

@@ -102,7 +102,7 @@ const buildMenuTemplate = (t) => [
         click: () => {
           const aboutWindow = new BrowserWindow({
             width: 350,
-            height: 250,
+            height: 290,
             webPreferences: {
               nodeIntegration: true
             }
