@@ -4,7 +4,7 @@ const { getDataTypeFromValue } = require('@usebruno/common').utils;
 const { parseEnvironmentJson } = require('./environment');
 
 /**
- * Bruno stashes the env name inside the vars map under `__name__`; it is metadata, never a real variable.
+ * RestBee stashes the env name inside the vars map under `__name__`; it is metadata, never a real variable.
  */
 const INTERNAL_KEYS = new Set(['__name__']);
 

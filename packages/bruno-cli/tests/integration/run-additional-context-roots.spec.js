@@ -10,7 +10,7 @@ const FIXTURE_WORKSPACE = path.resolve(
   __dirname, '..', '..', '..', '..',
   'tests', 'scripting', 'additional-context-roots', 'fixtures', 'workspace'
 );
-// The fixture .bru files hit http://localhost:8081/ping — the Bruno testbench
+// The fixture .bru files hit http://localhost:8081/ping — the RestBee testbench
 // address, so the Playwright e2e can reuse the same fixture unchanged. The
 // unit-test CI job doesn't start the testbench, so this suite always binds
 // its own mock on that port.

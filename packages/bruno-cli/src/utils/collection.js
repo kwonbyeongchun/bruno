@@ -533,9 +533,9 @@ const safeWriteFileSync = (filePath, content) => {
 };
 
 /**
- * Creates a Bruno collection directory structure from a Bruno collection object
+ * Creates a RestBee collection directory structure from a RestBee collection object
  *
- * @param {Object} collection - The Bruno collection object
+ * @param {Object} collection - The RestBee collection object
  * @param {string} dirPath - The output directory path
  */
 const createCollectionFromBrunoObject = async (collection, dirPath, options = {}) => {

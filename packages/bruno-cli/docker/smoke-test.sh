@@ -1,5 +1,5 @@
 #!/bin/sh
-# Smoke tests for Bruno CLI Docker image
+# Smoke tests for RestBee CLI Docker image
 # Usage: ./smoke-test.sh <image> [collection-abs-path] [run-target] [env-name]
 # Examples:
 #   ./smoke-test.sh usebruno/cli:alpine
@@ -55,7 +55,7 @@ echo "Test 4: bru --help"
 docker run --rm "$IMAGE" --help > /dev/null
 echo "  PASS"
 
-# Test 5 (optional) - run an actual Bruno collection
+# Test 5 (optional) - run an actual RestBee collection
 #
 # Engine-vs-content semantics:
 #   This test validates that bru can execute a collection end-to-end

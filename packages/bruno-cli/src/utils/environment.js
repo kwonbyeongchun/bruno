@@ -1,5 +1,5 @@
 /**
- * Parse a Bruno JSON environment object and normalize variables
+ * Parse a RestBee JSON environment object and normalize variables
  * Accepts only single environment object: { name?, uid?, variables: [...] }
  */
 const parseEnvironmentJson = (parsed = {}) => {

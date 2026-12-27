@@ -7,11 +7,11 @@
     "bru": "./bin/bru.js"
   },
   "bugs": {
-    "url": "https://github.com/usebruno/bruno/issues"
+    "url": "https://github.com/kwonbyeongchun/bruno/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/usebruno/bruno.git"
+    "url": "git+https://github.com/kwonbyeongchun/bruno.git"
   },
   "keywords": [
     "API",
@@ -43,7 +43,6 @@
     "src",
     "bin",
     "readme.md",
-    "changelog.md",
     "package.json"
   ],
   "dependencies": {

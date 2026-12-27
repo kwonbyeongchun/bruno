@@ -26,13 +26,13 @@ describe('makeAxiosInstance', () => {
     expect(stubAdapter.getConfig().headers['Accept']).toMatch(/application\/json/);
   });
 
-  it('sets User-Agent header to bruno-runtime version', async () => {
+  it('sets User-Agent header to restbee-runtime version', async () => {
     const stubAdapter = createStubAdapter();
     const instance = makeAxiosInstance();
 
     await instance({ url: 'https://api.example.com/test', method: 'get', adapter: stubAdapter });
 
-    expect(stubAdapter.getConfig().headers['User-Agent']).toMatch(/^bruno-runtime\//);
+    expect(stubAdapter.getConfig().headers['User-Agent']).toMatch(/^restbee-runtime\//);
   });
 
   describe('cross-origin redirects authorization stripping', () => {

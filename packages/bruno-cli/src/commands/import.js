@@ -237,9 +237,9 @@ const handler = async (argv) => {
         process.exit(1);
       }
 
-      console.log(chalk.yellow('Converting OpenAPI specification to Bruno format...'));
+      console.log(chalk.yellow('Converting OpenAPI specification to RestBee format...'));
 
-      // Convert OpenAPI to Bruno format
+      // Convert OpenAPI to RestBee format
       brunoCollection = openApiToBruno(openApiSpec, { groupBy });
     } else if (type === 'wsdl') {
       console.log(chalk.yellow(`Reading WSDL from ${source}...`));
@@ -251,9 +251,9 @@ const handler = async (argv) => {
         process.exit(1);
       }
 
-      console.log(chalk.yellow('Converting WSDL to Bruno format...'));
+      console.log(chalk.yellow('Converting WSDL to RestBee format...'));
 
-      // Convert WSDL to Bruno format
+      // Convert WSDL to RestBee format
       brunoCollection = await wsdlToBruno(wsdlContent);
     }
 
@@ -266,7 +266,7 @@ const handler = async (argv) => {
       // Save as JSON file
       const outputPath = path.resolve(outputFile);
       fs.writeFileSync(outputPath, JSON.stringify(brunoCollection, null, 2));
-      console.log(chalk.green(`Bruno collection saved as JSON to ${outputPath}`));
+      console.log(chalk.green(`RestBee collection saved as JSON to ${outputPath}`));
     } else if (output) {
       const resolvedOutput = path.resolve(output);
 
@@ -308,7 +308,7 @@ const handler = async (argv) => {
       await createCollectionFromBrunoObject(brunoCollection, outputDir, {
         format: collectionFormat === 'opencollection' ? 'yml' : 'bru'
       });
-      console.log(chalk.green(`Bruno collection created at ${outputDir}`));
+      console.log(chalk.green(`RestBee collection created at ${outputDir}`));
     }
   } catch (error) {
     console.error(chalk.red(`Error: ${error.message}`));
