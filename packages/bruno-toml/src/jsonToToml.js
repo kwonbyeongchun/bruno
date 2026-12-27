@@ -27,7 +27,7 @@ const keyValPairHasReservedKeys = (keyValPair) => {
 /**
  * Json to Toml
  *
- * Note: Bruno always append a new line at the end of text blocks
+ * Note: RestBee always append a new line at the end of text blocks
  *       This is to aid readability when viewing the toml representation of the request
  *       The newline is removed when converting back to json
  *

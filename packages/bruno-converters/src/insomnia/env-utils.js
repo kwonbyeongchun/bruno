@@ -2,7 +2,7 @@ import { uuid } from '../common';
 import { flattenObject } from '../utils/flatten';
 
 /**
- * Converts an Insomnia environment node into a Bruno environment using JSON-path-like keys.
+ * Converts an Insomnia environment node into a RestBee environment using JSON-path-like keys.
  * - Flattens env.data to dot-notation keys; values are converted to strings.
  */
 export const toBrunoEnv = (env, index = 0) => {
@@ -34,7 +34,7 @@ export const toBrunoEnv = (env, index = 0) => {
 const shallowMergeFlat = (baseFlat = {}, overrideFlat = {}) => ({ ...baseFlat, ...overrideFlat });
 
 /**
- * Builds Bruno environments from Insomnia v5 environments.
+ * Builds RestBee environments from Insomnia v5 environments.
  * - Expects a single object (base env) with optional subEnvironments.
  * - Creates one env for base and one env per sub using flattened, shallow-merged keys.
  */
@@ -57,7 +57,7 @@ export const buildV5Environments = (baseEnv) => {
 };
 
 /**
- * Builds Bruno environments from Insomnia v4 resources.
+ * Builds RestBee environments from Insomnia v4 resources.
  * - Base env: parentId equals workspaceId; included as-is (flattened).
  * - Sub envs: merge base (flattened) with sub (flattened) and import.
  *

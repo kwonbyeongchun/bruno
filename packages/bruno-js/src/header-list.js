@@ -386,7 +386,7 @@ class HeaderList extends ReadOnlyPropertyList {
    *
    * Headers whose key already exists are skipped (case-insensitive).
    * Note: Postman's populate adds duplicate keys because Postman supports
-   * multiple headers with the same name. Bruno does not, so we skip
+   * multiple headers with the same name. RestBee does not, so we skip
    * existing keys to preserve the current value.
    *
    * @param {Array|string} items

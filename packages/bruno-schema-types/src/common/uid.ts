@@ -1,4 +1,4 @@
 /**
- * Unique identifier used across Bruno collections.
+ * Unique identifier used across RestBee collections.
  */
 export type UID = string;

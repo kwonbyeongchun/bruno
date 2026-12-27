@@ -275,7 +275,7 @@ function executeModuleInVmContext({
  * Resolution order matches standard Node.js walk-up:
  *   1. currentModuleDir/node_modules → walk up parent dirs
  *   2. collectionPath/node_modules
- *   3. Bruno's bundled node_modules (final fallback for chai/ajv/axios/etc.)
+ *   3. RestBee's bundled node_modules (final fallback for chai/ajv/axios/etc.)
  *
  * @param {Object} options - Configuration options
  * @returns {*} The exported content of the loaded module
@@ -308,7 +308,7 @@ function loadNpmModule({
     }
   }
 
-  // Fall back to Bruno's bundled node_modules
+  // Fall back to RestBee's bundled node_modules
   if (!resolvedPath) {
     try {
       resolvedPath = require.resolve(moduleName, { paths: module.paths });

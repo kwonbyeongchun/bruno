@@ -1427,7 +1427,7 @@ describe('buildHar — interpolation edge cases', () => {
       request: baseRequest({ url: 'https://example.com/api?q={{?Prompt Var}}' }),
       shouldInterpolate: false
     });
-    // The `?` makes it a prompt placeholder. Bruno's runtime/snippet caller is
+    // The `?` makes it a prompt placeholder. RestBee's runtime/snippet caller is
     // responsible for asking the user — buildHar must leave the token intact.
     expect(unhash(rawUrl)).toContain('{{?Prompt Var}}');
   });

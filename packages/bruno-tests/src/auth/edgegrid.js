@@ -128,7 +128,7 @@ function verifyEdgeGridRequest(req, opts = {}) {
     return { ok: false, status: 401, error: 'Signature mismatch' };
   }
   // Echo back the effective values the request was signed with, so tests can assert that
-  // empty Advanced Settings fields were filled in with Bruno's auto-generated defaults
+  // empty Advanced Settings fields were filled in with RestBee's auto-generated defaults
   // (nonce → UUID v4, timestamp → now, base_url → request host, max_body_size → 131072).
   return {
     ok: true,

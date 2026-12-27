@@ -92,7 +92,7 @@ describe('postman-to-bruno :: package detection integration', () => {
 
   it('detects translator-injected sandbox globals (cheerio used as a bare identifier)', async () => {
     // No explicit require - Postman exposes `cheerio` as a sandbox global.
-    // The Bruno translator injects `const cheerio = require('cheerio')`,
+    // The RestBee translator injects `const cheerio = require('cheerio')`,
     // which the post-translation scan should surface as needsInstall.
     const collection = buildCollection({
       requestEvent: testEvent([

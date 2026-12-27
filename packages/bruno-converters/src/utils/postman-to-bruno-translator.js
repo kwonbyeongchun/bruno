@@ -160,7 +160,7 @@ const simpleTranslations = {
 * Note: Transform functions can return either a single node or an array of nodes.
 * When returning an array of nodes, each node in the array will be inserted
 * as a separate statement, which allows a single Postman expression to be
-* transformed into multiple Bruno statements (e.g. for complex assertions).
+* transformed into multiple RestBee statements (e.g. for complex assertions).
 */
 
 const complexTransformations = [
@@ -652,7 +652,7 @@ function processTransformations(ast, transformedNodes) {
   });
 }
 
-// Postman provides these as sandbox globals. Bruno requires explicit require()
+// Postman provides these as sandbox globals. RestBee requires explicit require()
 const POSTMAN_LIBRARY_GLOBALS = {
   CryptoJS: 'crypto-js',
   _: 'lodash',
@@ -718,9 +718,9 @@ function injectLibraryRequires(ast) {
 }
 
 /**
- * Translates Postman script code to Bruno script code
+ * Translates Postman script code to RestBee script code
  * @param {string} code - The Postman script code to translate
- * @returns {string} The translated Bruno script code
+ * @returns {string} The translated RestBee script code
  */
 function translateCode(code) {
   // Replace 'postman' with 'pm' using regex before creating the AST
@@ -999,7 +999,7 @@ function removeResolvedDeclarations(ast, symbolTable) {
        *   console.log(pm.environment.get("variable"));
        *
        * This step specifically targets the Postman pattern of destructuring the pm object,
-       * which is common in Postman scripts but needs to be removed in the Bruno conversion.
+       * which is common in Postman scripts but needs to be removed in the RestBee conversion.
        */
 
       const declarationPath = j(path).closest(j.VariableDeclaration);
@@ -1021,7 +1021,7 @@ function removeResolvedDeclarations(ast, symbolTable) {
  * @param {Object} ast - jscodeshift AST
  */
 function processCookieJarVariables(ast) {
-  // Map of Postman cookie jar method names to Bruno equivalents
+  // Map of Postman cookie jar method names to RestBee equivalents
   const cookieMethodMapping = {
     get: 'getCookie',
     getAll: 'getCookies',

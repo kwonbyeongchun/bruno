@@ -403,7 +403,7 @@ export function applyOAuth1ToRequest(request: {
   const hasBody = method !== 'GET' && method !== 'HEAD';
 
   // RFC 5849 §3.4.1.3.1: form-encoded body params MUST be included in the signature base string.
-  // When placement is 'body', include body params even for GET/HEAD since Bruno sends the body regardless.
+  // When placement is 'body', include body params even for GET/HEAD since RestBee sends the body regardless.
   const dataPairs: Array<[string, string]> = [];
   const includeBodyInSignature = placement === 'body' || hasBody;
 

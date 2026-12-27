@@ -1,6 +1,6 @@
 # bruno-query
 
-Bruno query with deep navigation, filter and map support
+RestBee query with deep navigation, filter and map support
 
 Easy array navigation
 ```js

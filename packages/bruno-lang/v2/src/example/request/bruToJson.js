@@ -11,7 +11,7 @@ const {
 } = require('../../common/semantic-utils');
 
 /**
- * Request Block Grammar for Bruno Examples
+ * Request Block Grammar for RestBee Examples
  *
  * Handles parsing of request blocks within example files.
  * Supports all body types: json, text, xml, sparql, graphql, form-urlencoded, multipart-form, file

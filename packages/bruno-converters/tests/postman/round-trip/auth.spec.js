@@ -6,9 +6,9 @@ import { diffAuthNodes } from './compare-auth';
 import { DiffKind } from '../../common/diff-kind';
 
 /**
- * Round-trip auth fidelity: Postman -> Bruno -> Postman.
+ * Round-trip auth fidelity: Postman -> RestBee -> Postman.
  *
- * Every real Postman export in ./fixtures is imported to Bruno and exported back to Postman; the
+ * Every real Postman export in ./fixtures is imported to RestBee and exported back to Postman; the
  * auth subtree of the result is compared against the auth subtree of the original export. This is
  * the direction where a real-world Postman file matters, because the *input* shape then matches
  * exactly what Postman emits (real key names, extra keys, v2.1 array format) instead of an
@@ -16,7 +16,7 @@ import { DiffKind } from '../../common/diff-kind';
  *
  * Comparison is STRICT: any difference in the auth subtree is a failure. Some differences are
  * expected today. Those are recorded in AUTH_ROUNDTRIP_WHITELIST below with a category:
- *   - category 'feature-gap'     -> Bruno can't represent this Postman field yet; SHOULD shrink as
+ *   - category 'feature-gap'     -> RestBee can't represent this Postman field yet; SHOULD shrink as
  *                                   gaps are filled. This is the number to drive toward zero.
  *   - category 'normalization'   -> intentional & permanent (default materialization, grant-scoped
  *                                   pruning); will NOT shrink.
@@ -53,11 +53,11 @@ const AUTH_TYPES = Object.freeze({
 // Shape: { fixture, node, authType, key, kind, category, reason, grantType? }
 // fixture/node support '*'. grantType (array) restricts an oauth2 entry to those grant types.
 const AUTH_ROUNDTRIP_WHITELIST = [
-  // --- feature-gap: Bruno does not model these Postman fields yet (drive this list to zero) ---
-  // oauth1: Bruno models currently don't support the following.
+  // --- feature-gap: RestBee does not model these Postman fields yet (drive this list to zero) ---
+  // oauth1: RestBee models currently don't support the following.
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH1, key: 'addEmptyParamsToSign', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no oauth1 addEmptyParamsToSign field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH1, key: 'disableHeaderEncoding', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no oauth1 disableHeaderEncoding field' },
-  // digest: Bruno models only support username/password; the rest of Postman's digest params are dropped.
+  // digest: RestBee models only support username/password; the rest of Postman's digest params are dropped.
   { fixture: '*', node: '*', authType: AUTH_TYPES.DIGEST, key: 'algorithm', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no digest algorithm field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.DIGEST, key: 'nonce', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no digest nonce field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.DIGEST, key: 'nonceCount', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no digest nonceCount field' },
@@ -65,9 +65,9 @@ const AUTH_ROUNDTRIP_WHITELIST = [
   { fixture: '*', node: '*', authType: AUTH_TYPES.DIGEST, key: 'qop', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no digest qop field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.DIGEST, key: 'clientNonce', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no digest client nonce field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.DIGEST, key: 'opaque', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no digest opaque field' },
-  // ntlm: Bruno models support username/password/domain only.
+  // ntlm: RestBee models support username/password/domain only.
   { fixture: '*', node: '*', authType: AUTH_TYPES.NTLM, key: 'workstation', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no ntlm workstation field' },
-  // oauth2: Bruno models currently don't support the following.
+  // oauth2: RestBee models currently don't support the following.
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH2, key: 'useBrowser', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no oauth2 useBrowser field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH2, key: 'code_verifier', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no oauth2 code_verifier (PKCE) field' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH2, key: 'challengeAlgorithm', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, category: 'feature-gap', reason: 'Bruno has no oauth2 code verifier - challenge algorithm' },
@@ -78,7 +78,7 @@ const AUTH_ROUNDTRIP_WHITELIST = [
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH2, key: 'username', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, grantType: ['client_credentials', 'authorization_code', 'authorization_code_with_pkce', 'implicit'], category: 'normalization', reason: 'username is used only by the password grant, so Bruno drops it elsewhere' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH2, key: 'password', kind: DiffKind.KEY_MISSING_IN_ROUNDTRIP, grantType: ['client_credentials', 'authorization_code', 'authorization_code_with_pkce', 'implicit'], category: 'normalization', reason: 'password is used only by the password grant, so Bruno drops it elsewhere' },
 
-  // --- normalization: default materialization (Postman omits, defaults it; Bruno emits explicitly) ---
+  // --- normalization: default materialization (Postman omits, defaults it; RestBee emits explicitly) ---
   { fixture: '*', node: '*', authType: AUTH_TYPES.APIKEY, key: 'in', kind: DiffKind.KEY_ONLY_IN_ROUNDTRIP, category: 'normalization', reason: 'Postman defaults apikey placement to header when omitted; Bruno emits it' },
   { fixture: '*', node: '*', authType: AUTH_TYPES.OAUTH1, key: 'version', kind: DiffKind.KEY_ONLY_IN_ROUNDTRIP, category: 'normalization', reason: 'Bruno materializes default version=1.0 (== Postman default)' }
 ];

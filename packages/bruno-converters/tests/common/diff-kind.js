@@ -1,5 +1,5 @@
 // Kinds of structural diff produced when comparing two collections during a round-trip test
-// (e.g. Postman -> Bruno -> Postman).
+// (e.g. Postman -> RestBee -> Postman).
 //
 //   NODE_ONLY_IN_ORIGINAL    -> a node exists only in the original collection
 //   NODE_ONLY_IN_ROUNDTRIP   -> a node exists only in the round-tripped collection

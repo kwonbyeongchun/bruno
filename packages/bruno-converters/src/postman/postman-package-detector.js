@@ -1,6 +1,6 @@
 /**
  * Detection, translation and classification of `pm.require()` / `require()`
- * calls inside Postman scripts being imported into Bruno.
+ * calls inside Postman scripts being imported into RestBee.
  */
 
 // String literals inside pm.require / require - single, double, or backtick
@@ -73,7 +73,7 @@ const extractPackagesFromScript = (scriptSource) => {
   return { translatedSource: translated, packages: Array.from(packages) };
 };
 
-// Packages exposed in Bruno's safe-mode (QuickJS) sandbox via shims.
+// Packages exposed in RestBee's safe-mode (QuickJS) sandbox via shims.
 // Source of truth: packages/bruno-js/src/sandbox/quickjs/shims/lib/index.js
 const SAFE_MODE_PACKAGES = new Set([
   'uuid',
@@ -102,7 +102,7 @@ const BUNDLED_LIBRARIES = new Set([
   'crypto-js'
 ]);
 
-// Postman sandbox globals the Bruno translator turns into `require()` calls
+// Postman sandbox globals the RestBee translator turns into `require()` calls
 // (see postman-to-bruno-translator.js :: POSTMAN_LIBRARY_GLOBALS). Scripts
 // that use these as bare globals (`cheerio.load(...)`, `_.map(...)`) won't
 // surface in the raw `pm.require`/`require` pre-scan, so we re-scan the
@@ -117,7 +117,7 @@ const TRANSLATOR_INJECTED_GLOBALS = new Set([
   'moment'
 ]);
 
-// Packages that don't have a meaningful equivalent in Bruno, these are
+// Packages that don't have a meaningful equivalent in RestBee, these are
 // Postman-specific runtime bits that ship with their app.
 const UNSUPPORTED_EXACT = new Set([
   'postman-collection',

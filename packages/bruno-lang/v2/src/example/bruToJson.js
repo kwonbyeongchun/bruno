@@ -6,7 +6,7 @@ const parseResponse = require('./response/bruToJson');
 const astBaseAttribute = require('../common/attributes');
 
 /**
- * Example Grammar for Bruno
+ * Example Grammar for RestBee
  *
  * Examples follow a simplified grammar with root-level properties and proper colon syntax.
  * No meta block - everything is at root level: name, description, type, url, etc.

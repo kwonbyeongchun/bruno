@@ -1,15 +1,15 @@
-# Bruno Filestore
+# RestBee Filestore
 
-A generic file storage and parsing package for Bruno API client.
+A generic file storage and parsing package for RestBee API client.
 
 ## Purpose
 
-This package abstracts the file format operations for Bruno, providing a clean interface for parsing and stringifying Bruno requests, collections, folders, and environments.
+This package abstracts the file format operations for RestBee, providing a clean interface for parsing and stringifying RestBee requests, collections, folders, and environments.
 
 ## Features
 
 - Format-agnostic APIs for file operations
-- Currently supports Bruno's custom `.bru` format
+- Currently supports RestBee's custom `.bru` format
 - Designed for future extensibility to support YAML and other formats
 
 ## Usage

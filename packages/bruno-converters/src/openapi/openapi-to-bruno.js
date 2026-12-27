@@ -186,7 +186,7 @@ const transformOpenapiRequestItem = (request, usedNames = new Set(), options = {
   }
   usedNames.add(operationName);
 
-  // replace OpenAPI links in path by Bruno variables
+  // replace OpenAPI links in path by RestBee variables
   let path = request.path.replace(/{([a-zA-Z]+)}/g, `{{${_operationObject.operationId}_$1}}`);
 
   const brunoRequestItem = {
@@ -226,7 +226,7 @@ const transformOpenapiRequestItem = (request, usedNames = new Set(), options = {
   };
 
   // If the operation has its own servers, override baseUrl via request vars
-  // Only the first server is used; Bruno supports a single baseUrl per request
+  // Only the first server is used; RestBee supports a single baseUrl per request
   if (request.servers && request.servers.length > 0) {
     const serverVarPairs = extractServerVars(request.servers[0]);
     brunoRequestItem.request.vars = {
@@ -1069,7 +1069,7 @@ export const openApiToBruno = (openApiSpecification, options = {}) => {
 
     return validatedCollection;
   } catch (err) {
-    console.error('Error converting OpenAPI to Bruno:', err);
+    console.error('Error converting OpenAPI to RestBee:', err);
     if (!(err instanceof Error)) {
       throw new Error('Unknown error');
     }

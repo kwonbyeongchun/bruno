@@ -20,7 +20,7 @@ const BODY_MODES = Object.freeze({
 });
 
 /**
- * Convert Bruno object format to Postman array format for body
+ * Convert RestBee object format to Postman array format for body
  * @param {Object} objectValue - Object expression with key-value pairs
  * @returns {Object} - Array expression of key-value pair objects
  */
@@ -104,7 +104,7 @@ const getContentType = (requestOptions) => {
 };
 
 /**
- * Transform headers property from Bruno format to Postman format
+ * Transform headers property from RestBee format to Postman format
  * Rename 'headers' to 'header'
  * @param {Object} requestOptions - Request options object
  */
@@ -150,7 +150,7 @@ const determineBodyMode = (contentType) => {
 };
 
 /**
- * Transform body/data property from Bruno format to Postman format
+ * Transform body/data property from RestBee format to Postman format
  * @param {Object} requestOptions - Request options object
  * @param {string|null} contentType - Content-Type header value (passed in because headers may be renamed)
  */
@@ -206,7 +206,7 @@ const transformCallback = (callback) => {
     errorVarName = params[0].name;
   }
 
-  // Define translations for callback response properties (Bruno -> Postman)
+  // Define translations for callback response properties (RestBee -> Postman)
   const responsePropertyMap = {
     data: 'json', // response.data -> response.json()
     status: 'code', // response.status -> response.code

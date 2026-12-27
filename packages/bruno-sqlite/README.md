@@ -1,6 +1,6 @@
 # @usebruno/sqlite
 
-SQLite storage for the Bruno API client. You author migrations as `.ts` and statements as `.sql`; the package compiles them into a typed, cached data layer for the Electron main process and the React renderer.
+SQLite storage for the RestBee API client. You author migrations as `.ts` and statements as `.sql`; the package compiles them into a typed, cached data layer for the Electron main process and the React renderer.
 
 ## Entry points
 

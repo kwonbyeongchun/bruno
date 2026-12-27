@@ -3,8 +3,8 @@ import type { Variable as BrunoVariable, Variables as BrunoVariables } from '@us
 import { uuid, ensureString } from '../../../utils';
 
 /**
- * Convert Bruno post-response variables to OpenCollection actions.
- * Post-response variables in Bruno are converted to 'set-variable' actions
+ * Convert RestBee post-response variables to OpenCollection actions.
+ * Post-response variables in RestBee are converted to 'set-variable' actions
  * with phase 'after-response'.
  */
 export const toOpenCollectionActions = (resVariables: BrunoVariables | null | undefined): Action[] | undefined => {
@@ -41,7 +41,7 @@ export const toOpenCollectionActions = (resVariables: BrunoVariables | null | un
 };
 
 /**
- * Convert OpenCollection actions to Bruno post-response variables.
+ * Convert OpenCollection actions to RestBee post-response variables.
  * Only 'set-variable' actions with phase 'after-response' are converted.
  */
 export const toBrunoPostResponseVariables = (actions: Action[] | null | undefined): BrunoVariables => {

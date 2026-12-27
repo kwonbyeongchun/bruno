@@ -1,6 +1,6 @@
 /**
- * Swagger 2.0 → Bruno collection converter.
- * Maps Swagger 2.0 specifications directly to Bruno collection format.
+ * Swagger 2.0 → RestBee collection converter.
+ * Maps Swagger 2.0 specifications directly to RestBee collection format.
  */
 
 import each from 'lodash/each';
@@ -91,8 +91,8 @@ const getParameterEntries = (param) => {
 };
 
 /**
- * Adds a parameter entry to the appropriate collection on a Bruno request item
- * @param {Object} brunoRequestItem - The Bruno request item
+ * Adds a parameter entry to the appropriate collection on a RestBee request item
+ * @param {Object} brunoRequestItem - The RestBee request item
  * @param {string} location - Parameter location: 'query', 'path', or 'header'
  * @param {string} name - Parameter name
  * @param {string} value - Parameter value
@@ -121,11 +121,11 @@ const addParamToRequest = (brunoRequestItem, location, name, value, description,
 };
 
 /**
- * Transforms a single Swagger 2.0 operation into a Bruno request item
+ * Transforms a single Swagger 2.0 operation into a RestBee request item
  * @param {Object} request - The parsed request object with operationObject, method, path, global
  * @param {Set} usedNames - Set of already-used operation names (for deduplication)
  * @param {Object} options - Import options
- * @returns {Object} Bruno request item
+ * @returns {Object} RestBee request item
  */
 const transformSwaggerRequestItem = (request, usedNames = new Set(), options = {}) => {
   const op = request.operationObject;
@@ -431,7 +431,7 @@ const getSecurityConfig = (swagger) => {
   };
 };
 
-// Map Swagger 2.0 OAuth2 flow names to Bruno grant types
+// Map Swagger 2.0 OAuth2 flow names to RestBee grant types
 const SWAGGER2_GRANT_TYPE_MAP = {
   implicit: 'implicit',
   password: 'password',
@@ -442,7 +442,7 @@ const SWAGGER2_GRANT_TYPE_MAP = {
 /**
  * Builds an OAuth2 config object from a Swagger 2.0 security definition
  * @param {Object} def - The Swagger 2.0 OAuth2 security definition
- * @returns {Object} Bruno OAuth2 config
+ * @returns {Object} RestBee OAuth2 config
  */
 const buildOAuth2Config = (def, requestedScopes) => ({
   grantType: SWAGGER2_GRANT_TYPE_MAP[def.flow] || 'client_credentials',
@@ -462,9 +462,9 @@ const buildOAuth2Config = (def, requestedScopes) => ({
 });
 
 /**
- * Applies a Swagger 2.0 security definition directly to a Bruno request item
+ * Applies a Swagger 2.0 security definition directly to a RestBee request item
  * Reads native Swagger 2.0 types: basic, apiKey, oauth2 (with flow)
- * @param {Object} brunoRequestItem - The Bruno request item to modify
+ * @param {Object} brunoRequestItem - The RestBee request item to modify
  * @param {Object} def - The Swagger 2.0 security definition
  */
 const applyAuth = (brunoRequestItem, def, requestedScopes) => {
@@ -506,7 +506,7 @@ const applyAuth = (brunoRequestItem, def, requestedScopes) => {
  * Builds collection-level auth configuration from a Swagger 2.0 security definition
  * Reads native Swagger 2.0 types: basic, apiKey, oauth2 (with flow)
  * @param {Object} def - The Swagger 2.0 security definition
- * @returns {Object} Bruno auth configuration
+ * @returns {Object} RestBee auth configuration
  */
 const buildCollectionAuth = (def) => {
   const authTemplate = {
@@ -535,10 +535,10 @@ const buildCollectionAuth = (def) => {
 };
 
 /**
- * Parses a Swagger 2.0 spec into a Bruno collection
+ * Parses a Swagger 2.0 spec into a RestBee collection
  * @param {Object} data - The Swagger 2.0 specification object (already resolved from JSON/YAML)
  * @param {Object} options - Import options (groupBy, etc.)
- * @returns {Object} Bruno collection
+ * @returns {Object} RestBee collection
  */
 export const parseSwagger2Collection = (data, options = {}) => {
   const usedNames = new Set();
@@ -656,10 +656,10 @@ export const parseSwagger2Collection = (data, options = {}) => {
 };
 
 /**
- * Public API: Swagger 2.0 spec → validated Bruno collection
+ * Public API: Swagger 2.0 spec → validated RestBee collection
  * @param {Object} swaggerSpec - The Swagger 2.0 specification object
  * @param {Object} options - Import options
- * @returns {Object} Validated Bruno collection
+ * @returns {Object} Validated RestBee collection
  */
 export const swagger2ToBruno = (swaggerSpec, options = {}) => {
   try {
@@ -669,7 +669,7 @@ export const swagger2ToBruno = (swaggerSpec, options = {}) => {
     const validatedCollection = validateSchema(hydratedCollection);
     return validatedCollection;
   } catch (err) {
-    console.error('Error converting Swagger 2.0 to Bruno:', err);
+    console.error('Error converting Swagger 2.0 to RestBee:', err);
     if (!(err instanceof Error)) throw new Error('Unknown error');
     throw err;
   }

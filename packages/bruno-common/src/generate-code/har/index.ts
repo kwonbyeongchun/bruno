@@ -1,7 +1,7 @@
 /**
- * Bruno → HAR generation.
+ * RestBee → HAR generation.
  *
- * This module is the single canonical pipeline for turning a Bruno request
+ * This module is the single canonical pipeline for turning a RestBee request
  * (interpolation, path-param substitution, auth resolution, header merging,
  * URL encoding, query handling, HAR assembly) into the HTTP Archive (HAR)
  * shape consumed by both Generate Code (HTTPSnippet) and — in a follow-up
@@ -119,7 +119,7 @@ export type BuildHarOutput = {
   /**
    * The user's URL after path-param substitution but BEFORE `encodeUrl`
    * was applied. Used by Generate Code's display-swap step when toggle
-   * is off (snippet shows the user's typed encoding, not Bruno's).
+   * is off (snippet shows the user's typed encoding, not RestBee's).
    */
   rawUrl: string;
   /** The URL after `encodeUrl` was applied (matches the HAR's stored form). */

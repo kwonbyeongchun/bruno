@@ -14,7 +14,7 @@ const { wrapScriptInClosure, SANDBOX } = require('../../utils/sandbox');
  *
  * @param {Object} options - Configuration options
  * @param {string} options.script - The script code to execute
- * @param {Object} options.context - The execution context with Bruno objects
+ * @param {Object} options.context - The execution context with RestBee objects
  * @param {string} options.collectionPath - Path to the collection directory
  * @param {Object} options.scriptingConfig - Scripting configuration options
  * @param {string} [options.scriptPath] - Path to the source file for accurate stack traces
@@ -42,7 +42,7 @@ async function runScriptInNodeVm({
       .value();
     additionalContextRootsAbsolute.push(path.normalize(collectionPath));
 
-    // Build the script context with Bruno objects and globals
+    // Build the script context with RestBee objects and globals
     const scriptContext = buildScriptContext(context, scriptingConfig);
 
     // Create truly isolated context - scriptContext becomes the global object
@@ -127,8 +127,8 @@ async function runScriptInNodeVm({
 }
 
 /**
- * Build the script context with Bruno objects and necessary globals
- * @param {Object} context - Bruno context (bru, req, res, etc.)
+ * Build the script context with RestBee objects and necessary globals
+ * @param {Object} context - RestBee context (bru, req, res, etc.)
  * @param {Object} scriptingConfig - Scripting configuration
  * @returns {Object} Script context object
  */
@@ -136,7 +136,7 @@ function buildScriptContext(context, scriptingConfig) {
   const scriptContext = {
     ...context,
 
-    // Bruno context (wrap console with Set/Map support)
+    // RestBee context (wrap console with Set/Map support)
     console: wrapConsoleWithSerializers(context.console),
 
     // Configuration for nested module loading

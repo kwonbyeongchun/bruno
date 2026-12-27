@@ -485,10 +485,10 @@ export const brunoToPostman = (collection, { preserveScripts = false } = {}) => 
         };
       }
       case 'digest': {
-        // Note on Bruno <-> Postman differences:
-        // 1. Bruno and Postman share the same `username`/`password` fields, so they map directly.
+        // Note on RestBee <-> Postman differences:
+        // 1. RestBee and Postman share the same `username`/`password` fields, so they map directly.
         // 2. Postman-only keys (`algorithm`, `nonce`, `nonceCount`, `realm`, `qop`, `cnonce`, `opaque`)
-        //    have no Bruno equivalent, so they are omitted here.
+        //    have no RestBee equivalent, so they are omitted here.
         return {
           type: 'digest',
           digest: [
@@ -506,9 +506,9 @@ export const brunoToPostman = (collection, { preserveScripts = false } = {}) => 
         };
       }
       case 'ntlm': {
-        // Note on Bruno <-> Postman differences:
-        // 1. Bruno and Postman share the same `username`/`password`/`domain` fields, so they map directly.
-        // 2. Postman-only keys (`workstation`) have no Bruno equivalent, so they are omitted here.
+        // Note on RestBee <-> Postman differences:
+        // 1. RestBee and Postman share the same `username`/`password`/`domain` fields, so they map directly.
+        // 2. Postman-only keys (`workstation`) have no RestBee equivalent, so they are omitted here.
         return {
           type: 'ntlm',
           ntlm: [
@@ -531,14 +531,14 @@ export const brunoToPostman = (collection, { preserveScripts = false } = {}) => 
         };
       }
       case 'oauth1': {
-        // Note on Bruno <-> Postman differences:
-        // 1. Bruno's `placement` supports 'header'/'query'/'body', but Postman only has the boolean
+        // Note on RestBee <-> Postman differences:
+        // 1. RestBee's `placement` supports 'header'/'query'/'body', but Postman only has the boolean
         //    `addParamsToHeader`. We map 'query' -> false and everything else (including 'body') -> true.
-        // 2. Postman-only keys (`addEmptyParamsToSign`, `disableHeaderEncoding`) have no Bruno equivalent,
+        // 2. Postman-only keys (`addEmptyParamsToSign`, `disableHeaderEncoding`) have no RestBee equivalent,
         //    so they are omitted here.
         // 3. `privateKey` is only relevant for RSA signature methods, so it is exported only when the
         //    signature method is an RSA type (`RSA-SHA1`/`RSA-SHA256`/`RSA-SHA512`).
-        //    When Bruno's `privateKeyType` is 'file', `privateKey` holds a relative file path (not the PEM
+        //    When RestBee's `privateKeyType` is 'file', `privateKey` holds a relative file path (not the PEM
         //    content). Postman expects the inline PEM string and has no file concept, and export runs in the
         //    browser with no filesystem access, so the file cannot be resolved here. We export an empty
         //    `privateKey` in file mode to avoid leaking a path that Postman couldn't use anyway.
@@ -624,24 +624,24 @@ export const brunoToPostman = (collection, { preserveScripts = false } = {}) => 
         };
       }
       case 'oauth2': {
-        // Note on Bruno <-> Postman differences:
-        // 1. Bruno's `grantType` maps to Postman's `grant_type`. Bruno's `authorization_code` with
+        // Note on RestBee <-> Postman differences:
+        // 1. RestBee's `grantType` maps to Postman's `grant_type`. RestBee's `authorization_code` with
         //    `pkce: true` becomes Postman's `authorization_code_with_pkce`; `password` becomes
         //    `password_credentials`; the rest keep the same value.
-        // 2. Bruno-only fields (`autoRefreshToken`(not exposed by postman as part of export), `autoFetchToken`, `tokenSource`) have no Postman equivalent, so they are omitted here.
-        // 3. Bruno's `tokenPlacement` ('header'/'url') maps to Postman's `addTokenTo`, where the query case
+        // 2. RestBee-only fields (`autoRefreshToken`(not exposed by postman as part of export), `autoFetchToken`, `tokenSource`) have no Postman equivalent, so they are omitted here.
+        // 3. RestBee's `tokenPlacement` ('header'/'url') maps to Postman's `addTokenTo`, where the query case
         //    is represented as 'queryParams' (not 'url').
-        // 4. Postman-only keys (`useBrowser`, `code_verifier`) have no Bruno equivalent, so
+        // 4. Postman-only keys (`useBrowser`, `code_verifier`) have no RestBee equivalent, so
         //    they are not produced here. Postman lets you enable `useBrowser` ("Authorize using
-        //    browser") per collection/folder/request. In Bruno, using the system browser is a
+        //    browser") per collection/folder/request. In RestBee, using the system browser is a
         //    global preference (`request.oauth2.useSystemBrowser`) applied to all OAuth2 requests
         //    and cannot be scoped per collection/folder/request.
-        // 5. Bruno's `additionalParameters` (authorization/token/refresh) map to Postman's
+        // 5. RestBee's `additionalParameters` (authorization/token/refresh) map to Postman's
         //    `authRequestParams`/`tokenRequestParams`/`refreshRequestParams`, with `sendIn`
         //    ('headers'/'queryparams'/'body') mapped to `send_as` ('request_header'/'request_url'/'request_body').
         const oauth2 = itemAuth.oauth2 || {};
 
-        // Maps a Bruno additional-parameters array to Postman's request-params format
+        // Maps a RestBee additional-parameters array to Postman's request-params format
         const sendInToSendAs = { headers: 'request_header', queryparams: 'request_url', body: 'request_body' };
         const mapAdditionalParams = (params) => (params || []).map((param) => ({
           key: ensureString(param.name),

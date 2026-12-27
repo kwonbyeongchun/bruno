@@ -13,8 +13,8 @@ import type { Auth as BrunoAuth, AuthOauth1 as BrunoAuthOauth1 } from '@usebruno
 import { isString } from '../../../utils';
 import { toOpenCollectionOAuth2, toBrunoOAuth2 } from './auth-oauth2';
 
-// EdgeGrid is a Bruno-specific auth mode that is not part of the OpenCollection spec,
-// so its shape is defined locally and serialized using the same field names as Bruno.
+// EdgeGrid is a RestBee-specific auth mode that is not part of the OpenCollection spec,
+// so its shape is defined locally and serialized using the same field names as RestBee.
 interface AkamaiEdgeGridAuthValues {
   type: 'akamai-edgegrid';
   accessToken?: string;

@@ -1,5 +1,5 @@
 /**
- * Convert Postman header array format to Bruno headers object
+ * Convert Postman header array format to RestBee headers object
  * @param {Object} j - jscodeshift API
  * @param {Object} arrayValue - Array expression of key-value pair objects
  * @returns {Object} - Object expression with key-value pairs
@@ -149,7 +149,7 @@ const transformBody = (j, requestOptions) => {
 };
 
 /**
- * Transform callback function to Bruno format
+ * Transform callback function to RestBee format
  * @param {Object} j - jscodeshift API
  * @param {Object} callback - Callback function expression
  * @returns {Object} - Transformed callback function

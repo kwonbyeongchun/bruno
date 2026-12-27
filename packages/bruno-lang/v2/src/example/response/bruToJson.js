@@ -5,7 +5,7 @@ const astBaseAttribute = require('../../common/attributes');
 const { mapPairListToKeyValPairs } = require('../../common/semantic-utils');
 
 /**
- * Response Block Grammar for Bruno Examples
+ * Response Block Grammar for RestBee Examples
  *
  * Handles parsing of response blocks within example files.
  * Supports headers, status, and body parsing.

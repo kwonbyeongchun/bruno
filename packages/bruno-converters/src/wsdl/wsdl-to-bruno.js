@@ -983,7 +983,7 @@ const generateSOAPEnvelope = (operation, wsdlData) => {
 };
 
 /**
- * Transform WSDL operation to Bruno request item
+ * Transform WSDL operation to RestBee request item
  */
 const transformWSDLOperation = (operation, wsdlData, serviceLocation, index, allOperations, bindingOperation = null) => {
   // Create a temporary object with the name property for duplicate checking
@@ -1048,7 +1048,7 @@ const transformWSDLOperation = (operation, wsdlData, serviceLocation, index, all
 };
 
 /**
- * Parse WSDL collection and transform to Bruno format
+ * Parse WSDL collection and transform to RestBee format
  */
 const parseWSDLCollection = (wsdlData) => {
   const collection = {
@@ -1105,7 +1105,7 @@ const parseWSDLCollection = (wsdlData) => {
 };
 
 /**
- * Convert WSDL content to Bruno collection
+ * Convert WSDL content to RestBee collection
  */
 export const wsdlToBruno = async (wsdlContent) => {
   try {

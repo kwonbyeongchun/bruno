@@ -17,7 +17,7 @@ const SCRIPT_TYPES = Object.freeze({
   TEST: 'test'
 });
 
-// Bruno script types → OpenCollection YAML script types
+// RestBee script types → OpenCollection YAML script types
 const SCRIPT_TYPE_TO_YML = {
   [SCRIPT_TYPES.PRE_REQUEST]: 'before-request',
   [SCRIPT_TYPES.POST_RESPONSE]: 'after-response',

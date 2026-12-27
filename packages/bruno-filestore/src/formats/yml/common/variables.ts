@@ -11,7 +11,7 @@ import {
 } from './datatype';
 
 /**
- * Convert Bruno pre-request variables to OpenCollection variables format.
+ * Convert RestBee pre-request variables to OpenCollection variables format.
  * Note: Post-response variables are now converted to actions (see actions.ts).
  */
 export const toOpenCollectionVariables = (variables: BrunoFolderRequest['vars'] | BrunoVariables | null | undefined): Variable[] | undefined => {
@@ -46,7 +46,7 @@ export const toOpenCollectionVariables = (variables: BrunoFolderRequest['vars'] 
 };
 
 /**
- * Convert OpenCollection variables to Bruno pre-request variables format.
+ * Convert OpenCollection variables to RestBee pre-request variables format.
  * Note: Post-response variables come from actions (see actions.ts).
  */
 export const toBrunoVariables = (variables: Variable[] | null | undefined): { req: BrunoVariables; res: BrunoVariables } => {

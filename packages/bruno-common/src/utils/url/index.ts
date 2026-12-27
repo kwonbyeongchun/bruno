@@ -178,7 +178,7 @@ const encodePathSegments = (path: string): string =>
 // `#` is treated as **data**, not as the RFC 3986 §3.5 fragment delimiter:
 //   `?token=abc#def`  →  `?token=abc%23def`   (toggle ON)
 // The previous strip-or-preserve behavior caused surprising UX (silent data
-// loss in the snippet, or asymmetric ON/OFF behavior). Since Bruno is an
+// loss in the snippet, or asymmetric ON/OFF behavior). Since RestBee is an
 // HTTP API client where fragments are essentially never useful on the wire,
 // encoding `#` as data is the predictable choice. To send a URL with a
 // literal `#section` fragment, toggle OFF — OFF preserves the user's URL
@@ -241,7 +241,7 @@ const stripOrigin = (url: string): string => {
 };
 
 /**
- * Normalize a Bruno request URL to a mock-server route path.
+ * Normalize a RestBee request URL to a mock-server route path.
  * Strips scheme/host, leading `{{var}}`, query strings; turns remaining `{{var}}` into `:var`.
  */
 const extractMockRoutePath = (rawUrl: unknown): string => {

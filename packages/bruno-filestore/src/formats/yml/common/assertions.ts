@@ -118,7 +118,7 @@ export const toBrunoAssertions = (assertions: Assertion[] | null | undefined): B
   }
 
   const brunoAssertions: BrunoKeyValue[] = assertions.map((assertion: Assertion): BrunoKeyValue => {
-    // Reconstruct the "operator value" format that Bruno uses
+    // Reconstruct the "operator value" format that RestBee uses
     let valueString = ensureString(assertion.operator);
     if (assertion.value !== undefined && assertion.value !== null) {
       valueString = `${assertion.operator} ${ensureString(assertion.value)}`;

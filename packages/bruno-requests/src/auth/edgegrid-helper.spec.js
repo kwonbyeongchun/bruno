@@ -3,7 +3,7 @@ const { signEdgeGridRequest } = require('./edgegrid-helper');
 /**
  * These vectors are Akamai's OFFICIAL EdgeGrid test fixtures, taken from the reference
  * implementation (github.com/akamai/AkamaiOPEN-edgegrid-node — test/test.js & test/test_data.json).
- * Matching them byte-for-byte proves Bruno's signature is interoperable with the real
+ * Matching them byte-for-byte proves RestBee's signature is interoperable with the real
  * Akamai gateway. Credentials/nonce/timestamp are the published dummy values.
  */
 const CREDS = {

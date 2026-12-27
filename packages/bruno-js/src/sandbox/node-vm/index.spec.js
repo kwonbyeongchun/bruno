@@ -385,7 +385,7 @@ describe('node-vm sandbox', () => {
         'const pkg = require("symlinked-lib"); module.exports = { via: pkg.via };'
       );
 
-      // User-facing symlink that Bruno is told to treat as the shared root.
+      // User-facing symlink that RestBee is told to treat as the shared root.
       const linkedShared = path.join(testDir, 'linked-shared');
       fs.symlinkSync(realShared, linkedShared, 'dir');
 

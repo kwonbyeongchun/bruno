@@ -108,7 +108,7 @@ export type {
 
 export type { AuthOAuth2 } from '@opencollection/types/common/auth-oauth2';
 
-// Bruno types - collection
+// RestBee types - collection
 export type { Item as BrunoItem } from '@usebruno/schema-types/collection/item';
 export type {
   FolderRoot as BrunoFolderRoot,
@@ -127,7 +127,7 @@ export type {
   ExampleResponseBody as BrunoExampleResponseBody
 } from '@usebruno/schema-types/collection/examples';
 
-// Bruno types - common
+// RestBee types - common
 export type { KeyValue as BrunoKeyValue } from '@usebruno/schema-types/common/key-value';
 export type { Variable as BrunoVariable, Variables as BrunoVariables } from '@usebruno/schema-types/common/variables';
 export type { Script as BrunoScript } from '@usebruno/schema-types/common/scripts';
@@ -148,7 +148,7 @@ export type { MultipartFormEntry as BrunoMultipartFormEntry, MultipartForm as Br
 export type { FileEntry as BrunoFileEntry, FileList as BrunoFileList } from '@usebruno/schema-types/common/file';
 export type { GraphqlBody as BrunoGraphqlBody } from '@usebruno/schema-types/common/graphql';
 
-// Bruno types - requests
+// RestBee types - requests
 export type {
   HttpRequest as BrunoHttpRequest,
   HttpRequestBody as BrunoHttpRequestBody,

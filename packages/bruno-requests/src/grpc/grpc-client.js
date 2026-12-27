@@ -354,7 +354,7 @@ class GrpcClient {
    *
    * When proxyConfig is an object (even with null proxyUrl), @grpc/grpc-js's
    * built-in env var proxy (http_proxy/https_proxy) is disabled
-   * so that Bruno has full control over proxy behavior.
+   * so that RestBee has full control over proxy behavior.
    *
    * @param {string} originalHost - The original gRPC server host:port
    * @param {Object} [proxyConfig] - Proxy configuration. Pass undefined to leave env var proxy enabled.
@@ -367,7 +367,7 @@ class GrpcClient {
       return { targetHost: originalHost, proxyChannelOptions: {} };
     }
 
-    // Bruno is managing proxy — disable @grpc/grpc-js built-in env var proxy
+    // RestBee is managing proxy — disable @grpc/grpc-js built-in env var proxy
     // so that http_proxy/https_proxy env vars don't interfere.
     // Use a local subchannel pool so that old proxy subchannels don't persist
     // in the global pool and retry against stale proxy addresses.

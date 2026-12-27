@@ -84,7 +84,7 @@ const isItemAFolder = (item) => {
 
 /**
  * Postman allows non-string values (e.g. numbers) in fields like header values,
- * query param values, etc. Bruno expects these to be strings.
+ * query param values, etc. RestBee expects these to be strings.
  * Converts non-null/non-empty values to strings, returns fallback for null/undefined/empty.
  */
 const ensureString = (value, fallback = '') => {
@@ -94,7 +94,7 @@ const ensureString = (value, fallback = '') => {
   return String(value);
 };
 
-// EdgeGrid's maxBodySize is numeric in Bruno; coerce Postman's value (number or string) to a number or null.
+// EdgeGrid's maxBodySize is numeric in RestBee; coerce Postman's value (number or string) to a number or null.
 const ensureMaxBodySize = (value) => {
   if (value == null || value === '') return null;
   const num = Number(value);
@@ -295,7 +295,7 @@ export const processAuth = (auth, requestObject, isCollection = false) => {
       requestObject.auth.apikey = {
         key: ensureString(authValues.key),
         value: ensureString(authValues.value),
-        placement: authValues.in === 'query' ? 'queryparams' : 'header' // map Postman `in` to Bruno placement; defaults to header
+        placement: authValues.in === 'query' ? 'queryparams' : 'header' // map Postman `in` to RestBee placement; defaults to header
       };
       break;
     case AUTH_TYPES.DIGEST:
@@ -318,7 +318,7 @@ export const processAuth = (auth, requestObject, isCollection = false) => {
       };
       break;
     case AUTH_TYPES.NTLM:
-      // Postman's `workstation` field has no Bruno equivalent, so it is dropped here.
+      // Postman's `workstation` field has no RestBee equivalent, so it is dropped here.
       requestObject.auth.ntlm = {
         username: ensureString(authValues.username),
         password: ensureString(authValues.password),
@@ -348,7 +348,7 @@ export const processAuth = (auth, requestObject, isCollection = false) => {
     case AUTH_TYPES.OAUTH2: {
       const findValueUsingKey = (key) => ensureString(authValues[key]);
 
-      // Maps Postman's grant_type to the Bruno's grantType string expected in the target object
+      // Maps Postman's grant_type to the RestBee's grantType string expected in the target object
       const oauth2GrantTypeMaps = {
         authorization_code_with_pkce: 'authorization_code',
         authorization_code: 'authorization_code',
@@ -360,8 +360,8 @@ export const processAuth = (auth, requestObject, isCollection = false) => {
       const postmanGrantType = findValueUsingKey('grant_type');
       const targetGrantType = oauth2GrantTypeMaps[postmanGrantType] || 'client_credentials'; // Default
 
-      // Maps Postman's request-params arrays to Bruno's `additionalParameters`, converting `send_as`
-      // ('request_header'/'request_url'/'request_body') to Bruno's `sendIn` ('headers'/'queryparams'/'body').
+      // Maps Postman's request-params arrays to RestBee's `additionalParameters`, converting `send_as`
+      // ('request_header'/'request_url'/'request_body') to RestBee's `sendIn` ('headers'/'queryparams'/'body').
       const sendAsToSendIn = { request_header: 'headers', request_url: 'queryparams', request_body: 'body' };
       const mapRequestParams = (params) => (Array.isArray(params) ? params : []).map((param) => ({
         name: ensureString(param.key),
@@ -757,7 +757,7 @@ const importPostmanV2CollectionItem = (brunoParent, item, { preserveScripts = fa
             const sanitized = String(response.name ?? '').replace(/\r?\n/g, ' ').trim();
             const exampleName = sanitized || `Example ${responseIndex + 1}`;
 
-            // Convert originalRequest to Bruno request format
+            // Convert originalRequest to RestBee request format
             const originalRequest = response.originalRequest || {};
             const exampleUrl = constructUrl(originalRequest.url);
             const exampleMethod = originalRequest.method?.toUpperCase() || method;
@@ -1203,7 +1203,7 @@ const postmanToBruno = async (postmanCollection, { useWorkers = false, preserveS
     const validatedCollection = validateSchema(statusTransformedCollection);
 
     // When preserving script option is enabled, skip any rewrite.
-    // Otherwise rewrite any pm.require() calls that survived the Bruno-side translator
+    // Otherwise rewrite any pm.require() calls that survived the RestBee-side translator
     // so the imported scripts use plain require(). The post-scan also picks
     // up translator-injected globals (cheerio, tv4, ...) - packages Postman
     // exposed as sandbox globals that the raw pre-scan can't see. The

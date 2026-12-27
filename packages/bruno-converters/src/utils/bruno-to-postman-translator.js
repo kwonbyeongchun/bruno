@@ -10,7 +10,7 @@ const j = require('jscodeshift');
 // =============================================================================
 
 /**
- * Simple 1:1 translations from Bruno helpers to Postman helpers.
+ * Simple 1:1 translations from RestBee helpers to Postman helpers.
  * These are direct member expression replacements.
  */
 const simpleTranslations = {
@@ -49,11 +49,11 @@ const simpleTranslations = {
 
   // Folder variables
   'bru.getFolderVar': 'pm.variables.get',
-  /* Bruno does not have a way to set, has or delete folder variables */
+  /* RestBee does not have a way to set, has or delete folder variables */
 
   // Request variables (map to pm.variables.*)
   'bru.getRequestVar': 'pm.variables.get',
-  /* Bruno does not have a way to set, has or delete request variables */
+  /* RestBee does not have a way to set, has or delete request variables */
 
   // Interpolation
   'bru.interpolate': 'pm.variables.replaceIn',
@@ -170,7 +170,7 @@ const simpleTranslations = {
 /**
  * UNSUPPORTED BRUNO APIs (No Postman Equivalent)
  *
- * These Bruno APIs have no direct Postman equivalent and will be left unchanged
+ * These RestBee APIs have no direct Postman equivalent and will be left unchanged
  * in the translated code. Users should be aware that these calls will not work
  * in Postman:
  *
@@ -178,7 +178,7 @@ const simpleTranslations = {
  * - req.getTags() - Postman doesn't have tags
  * - req.setMaxRedirects() - Postman doesn't expose redirect settings
  * - req.getTimeout() / req.setTimeout() - Postman doesn't expose timeout settings
- * - req.getExecutionMode() / req.getExecutionPlatform() - Bruno-specific
+ * - req.getExecutionMode() / req.getExecutionPlatform() - RestBee-specific
  * - req.onFail() - Postman doesn't support error handlers
  *
  * Response APIs:
@@ -188,11 +188,11 @@ const simpleTranslations = {
  * - bru.runRequest() - Postman doesn't support nested request execution
  * - bru.sleep() - Postman doesn't have sleep (use setTimeout workaround)
  * - bru.getProcessEnv() - Postman doesn't expose process env vars
- * - bru.getOauth2CredentialVar() - Bruno-specific
+ * - bru.getOauth2CredentialVar() - RestBee-specific
  * - bru.getCollectionName() - pm.info doesn't expose collection name
- * - bru.disableParsingResponseJson() - Bruno-specific
- * - bru.cwd() - Bruno-specific
- * - bru.getAssertionResults() / bru.getTestResults() - Bruno-specific
+ * - bru.disableParsingResponseJson() - RestBee-specific
+ * - bru.cwd() - RestBee-specific
+ * - bru.getAssertionResults() / bru.getTestResults() - RestBee-specific
  */
 
 // =============================================================================
@@ -472,8 +472,8 @@ complexTransformations.forEach((t) => {
   complexTransformationsMap.set(t.pattern, t);
 });
 
-// Cookie jar method mappings (Bruno -> PM)
-// Note: Bruno's setCookie with cookie object form is not supported (Postman only accepts url, name, value, callback?)
+// Cookie jar method mappings (RestBee -> PM)
+// Note: RestBee's setCookie with cookie object form is not supported (Postman only accepts url, name, value, callback?)
 // Note: getCookies(url, callback?) -> getAll(url, options?, callback?)
 //       PM docs treat callback as 2nd arg, likely handled internally to detect function vs options object
 const cookieMethodMapping = {
@@ -596,12 +596,12 @@ function transformTestsAndExpect(ast) {
 // =============================================================================
 
 /**
- * Translate Bruno scripts back to Postman-compatible scripts.
+ * Translate RestBee scripts back to Postman-compatible scripts.
  *
- * This function transforms Bruno API calls (bru.*, req.*, res.*, test(), expect())
+ * This function transforms RestBee API calls (bru.*, req.*, res.*, test(), expect())
  * back to their Postman equivalents (pm.*, pm.request.*, pm.response.*, pm.test(), pm.expect()).
  *
- * @param {string} code - Bruno script string
+ * @param {string} code - RestBee script string
  * @returns {string} - Postman-compatible script string
  *
  * @example
@@ -626,7 +626,7 @@ function translateBruToPostman(code) {
 
     return ast.toSource();
   } catch (e) {
-    console.warn('Error in Bruno to Postman translation:', e);
+    console.warn('Error in RestBee to Postman translation:', e);
     return code;
   }
 }

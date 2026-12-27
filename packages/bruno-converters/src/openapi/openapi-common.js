@@ -267,7 +267,7 @@ export const buildEmptyJsonBody = (bodySchema, visited = new Map()) => {
  * Body type handlers for different content types
  * Each handler has:
  * - match: function to test if this handler should process the mime type
- * - mode: the Bruno body mode to set
+ * - mode: the RestBee body mode to set
  * - handle: function to populate the body content
  */
 export const BODY_TYPE_HANDLERS = [
@@ -397,10 +397,10 @@ export const getExampleFromSchema = (schema) => {
 };
 
 /**
- * Populates request body in Bruno example from schema
+ * Populates request body in RestBee example from schema
  * Reuses BODY_TYPE_HANDLERS for consistent body generation
  * @param {Object} params - Parameters object
- * @param {Object} params.body - The Bruno request body object to populate
+ * @param {Object} params.body - The RestBee request body object to populate
  * @param {Object} params.bodySchema - The OpenAPI schema for the request body
  * @param {string} params.contentType - Content type (e.g., 'application/json', 'application/ld+json')
  */
@@ -428,9 +428,9 @@ export const populateRequestBody = ({ body, bodySchema, contentType }) => {
 };
 
 /**
- * Creates a Bruno example from OpenAPI example data
+ * Creates a RestBee example from OpenAPI example data
  * @param {Object} params - Parameters object
- * @param {Object} params.brunoRequestItem - The base Bruno request item
+ * @param {Object} params.brunoRequestItem - The base RestBee request item
  * @param {*} params.exampleValue - The example value (object, array, or primitive)
  * @param {string} params.exampleName - Name of the example
  * @param {string} params.exampleDescription - Description of the example
@@ -438,7 +438,7 @@ export const populateRequestBody = ({ body, bodySchema, contentType }) => {
  * @param {string} params.contentType - Content type (e.g., 'application/json')
  * @param {Object} [params.requestBodySchema] - Optional request body schema to populate in the example
  * @param {string} [params.requestBodyContentType] - Optional request body content type
- * @returns {Object} Bruno example object
+ * @returns {Object} RestBee example object
  */
 export const createBrunoExample = ({ brunoRequestItem, exampleValue, exampleName, exampleDescription, statusCode, contentType, requestBodySchema = null, requestBodyContentType = null }) => {
   const sanitized = String(exampleName ?? '').replace(/\r?\n/g, ' ').trim();
@@ -577,9 +577,9 @@ export const getTagDescriptions = (tags, options = {}) => {
 /**
  * Groups requests by URL path segments and builds nested folder structures
  * @param {Array} requests - Array of parsed request objects
- * @param {Function} transformFn - Function to transform a request into a Bruno item: (request, usedNames, options) => brunoItem
+ * @param {Function} transformFn - Function to transform a request into a RestBee item: (request, usedNames, options) => brunoItem
  * @param {Object} options - Import options
- * @returns {Array} Array of Bruno folder items
+ * @returns {Array} Array of RestBee folder items
  */
 export const groupRequestsByPath = (requests, transformFn, options = {}) => {
   const pathGroups = {};
@@ -637,7 +637,7 @@ export const groupRequestsByPath = (requests, transformFn, options = {}) => {
     }
   });
 
-  // Convert the nested structure to Bruno folder format
+  // Convert the nested structure to RestBee folder format
   const buildFolderStructure = (group) => {
     // Create a new usedNames set for each folder/subfolder scope
     const localUsedNames = new Set();
