@@ -157,7 +157,7 @@ const listModels = (aiPreferences) => {
   return [...builtIn, ...custom];
 };
 
-/** Resolve a Bruno model id (built-in or custom) into its provider config. */
+/** Resolve a RestBee model id (built-in or custom) into its provider config. */
 const resolveModelDefinition = (modelId, aiPreferences) => {
   if (MODEL_DEFINITIONS[modelId]) {
     const def = MODEL_DEFINITIONS[modelId];
@@ -200,7 +200,7 @@ const providerLabel = (providerId, aiPreferences) => {
 };
 
 /**
- * Resolve a Bruno model id to a vercel-ai SDK model instance.
+ * Resolve a RestBee model id to a vercel-ai SDK model instance.
  * Throws if the provider isn't configured (no key) or the model is unknown.
  */
 const getModel = (modelId, { aiPreferences, getApiKey }) => {

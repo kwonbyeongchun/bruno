@@ -22,7 +22,7 @@ let grpcClient;
  * SOCKS and HTTPS proxy protocols are not supported.
  *
  * Always returns an object so that @grpc/grpc-js's built-in env var proxy
- * (http_proxy/https_proxy) is disabled — Bruno controls all proxy behavior.
+ * (http_proxy/https_proxy) is disabled — RestBee controls all proxy behavior.
  *
  * @param {string} proxyMode - 'on', 'system', or 'off'
  * @param {Object} proxyConfig - Raw proxy config from getCertsAndProxyConfig

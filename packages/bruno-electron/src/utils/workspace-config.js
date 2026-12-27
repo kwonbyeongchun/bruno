@@ -300,7 +300,7 @@ const validateWorkspaceConfig = (config) => {
 
   const type = config.info?.type || config.type;
   if (type !== WORKSPACE_TYPE) {
-    throw new Error('Invalid workspace: not a bruno workspace');
+    throw new Error('Invalid workspace: not a RestBee workspace');
   }
 
   const name = config.info?.name || config.name;

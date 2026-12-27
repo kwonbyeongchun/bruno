@@ -274,7 +274,7 @@ const formatRequestContext = (ctx, opts = {}) => {
       case 'graphql':
         content = body.graphql?.query || '';
         if (body.graphql?.variables) {
-          // GraphQL variables are stored as a JSON string in Bruno — same
+          // GraphQL variables are stored as a JSON string in RestBee — same
           // key-based redaction applies.
           content += `\n\nVariables:\n${redactJsonBodyString(body.graphql.variables, policy)}`;
         }

@@ -226,7 +226,7 @@ const fetchSpecFromSource = async ({ collectionUid, collectionPath, sourceUrl, e
 };
 
 /**
- * Normalize a Bruno request URL down to a comparable path.
+ * Normalize a RestBee request URL down to a comparable path.
  * Strips template variables ({{baseUrl}}), protocol/host, query params,
  * converts {param} to :param, collapses slashes, removes trailing slash.
  */
@@ -303,7 +303,7 @@ const saveBrunoConfig = async (collectionPath, format, brunoConfig, collectionRo
 };
 
 /**
- * Find a spec item in a Bruno collection tree by HTTP method and path.
+ * Find a spec item in a RestBee collection tree by HTTP method and path.
  * Returns { item, folderName } or null.
  */
 const findItemInCollection = (items, method, targetPath, currentFolderName = null) => {
@@ -724,7 +724,7 @@ const ensureTagFolder = async (collectionPath, folderName, format) => {
 };
 
 /**
- * Flatten a Bruno collection's items into a Map keyed by endpoint ID (METHOD:normalizedPath).
+ * Flatten a RestBee collection's items into a Map keyed by endpoint ID (METHOD:normalizedPath).
  * Each value includes the original item plus the parent folderName.
  */
 const buildSpecItemsMap = (collectionItems) => {
@@ -765,7 +765,7 @@ const extractJsonKeys = (obj, prefix = '') => {
 };
 
 /**
- * Compare two Bruno-format requests field-by-field.
+ * Compare two RestBee-format requests field-by-field.
  * Returns { hasDiff, changes } where changes is an array of human-readable strings.
  */
 const compareRequestFields = (specRequest, actualRequest) => {
@@ -855,7 +855,7 @@ const compareRequestFields = (specRequest, actualRequest) => {
 };
 
 /**
- * Load the stored spec for a collection and convert it to Bruno collection format.
+ * Load the stored spec for a collection and convert it to RestBee collection format.
  * Throws if no stored spec file exists.
  */
 const loadStoredSpecCollection = (collectionPath, brunoConfig) => {
@@ -894,10 +894,10 @@ const registerOpenAPISyncIpc = (mainWindow) => {
     collectionUid, collectionPath, sourceUrl, environmentContext
   }) => {
     try {
-      // Compare two OpenAPI specs by converting both to Bruno format and using field-level comparison.
+      // Compare two OpenAPI specs by converting both to RestBee format and using field-level comparison.
       // This ensures specDrift uses the same comparison sensitivity as collectionDrift/remoteDrift.
       const compareSpecs = (oldSpec, newSpec, groupBy) => {
-        // Convert both specs to Bruno collection format
+        // Convert both specs to RestBee collection format
         const oldBruno = oldSpec ? openApiToBruno(oldSpec, { groupBy }) : { items: [] };
         const newBruno = newSpec ? openApiToBruno(newSpec, { groupBy }) : { items: [] };
 
@@ -1115,7 +1115,7 @@ const registerOpenAPISyncIpc = (mainWindow) => {
         specToCompare = parseSpec(storedContent);
       }
 
-      // Convert spec to Bruno collection format
+      // Convert spec to RestBee collection format
       const specAsCollection = openApiToBruno(specToCompare, { groupBy });
 
       // Build map of expected items by endpoint ID (method:path)
@@ -1276,7 +1276,7 @@ const registerOpenAPISyncIpc = (mainWindow) => {
         return { error: 'No spec available' };
       }
 
-      // Convert spec to Bruno collection format
+      // Convert spec to RestBee collection format
       const groupBy = brunoConfig?.openapi?.[0]?.groupBy || 'tags';
       const specAsCollection = openApiToBruno(specToUse, { groupBy });
 

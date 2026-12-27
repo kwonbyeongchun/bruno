@@ -89,7 +89,7 @@ const getCollectionGitRepoUrl = async (gitRootPath) => {
 const initGit = async (gitRootPath) => {
   const git = getSimpleGitInstanceForPath(gitRootPath);
   await git.init();
-  // Create and checkout main branch -> This is specific for use with Bruno
+  // Create and checkout main branch -> This is specific for use with RestBee
   return await git.raw(['branch', '-M', 'main']);
 };
 

@@ -983,7 +983,7 @@ const registerRendererEventHandlers = (mainWindow, watcher) => {
         info: {
           type: 'bruno-environment',
           exportedAt: new Date().toISOString(),
-          exportedUsing: `Bruno/v${appVersion}`
+          exportedUsing: `RestBee/v${appVersion}`
         }
       });
 
@@ -1014,7 +1014,7 @@ const registerRendererEventHandlers = (mainWindow, watcher) => {
           info: {
             type: 'bruno-environment',
             exportedAt: new Date().toISOString(),
-            exportedUsing: `Bruno/v${appVersion}`
+            exportedUsing: `RestBee/v${appVersion}`
           },
           environments
         };
@@ -1256,7 +1256,7 @@ const registerRendererEventHandlers = (mainWindow, watcher) => {
     const brunoTempPrefix = getTransientCollectionPrefix();
     const results = { deleted: [], skipped: [], errors: [] };
 
-    // Validate tempDirectory is within Bruno transient directory
+    // Validate tempDirectory is within RestBee transient directory
     const normalizedTempDir = tempDirectory ? path.normalize(tempDirectory) : null;
     if (!normalizedTempDir || !normalizedTempDir.startsWith(brunoTempPrefix)) {
       return { deleted: [], skipped: filePaths.map((p) => ({ path: p, reason: 'Invalid temp directory' })), errors: [] };
@@ -2416,10 +2416,10 @@ const registerRendererEventHandlers = (mainWindow, watcher) => {
     }
   });
 
-  // Implement the Postman to Bruno conversion handler
+  // Implement the Postman to RestBee conversion handler
   ipcMain.handle('renderer:convert-postman-to-bruno', async (event, postmanCollection, options = {}) => {
     try {
-      // Convert Postman collection to Bruno format
+      // Convert Postman collection to RestBee format
       // Returns { collection, issues } where issues tracks items that were skipped or degraded
       const result = await postmanToBruno(postmanCollection, {
         useWorkers: true,
@@ -2429,7 +2429,7 @@ const registerRendererEventHandlers = (mainWindow, watcher) => {
 
       return result;
     } catch (error) {
-      console.error('Error converting Postman to Bruno:', error);
+      console.error('Error converting Postman to RestBee:', error);
       return Promise.reject(error);
     }
   });
@@ -2798,7 +2798,7 @@ const registerMainEventHandlers = (mainWindow) => {
   ipcMain.on('menu:open-collection', triggerOpenCollection);
 
   ipcMain.on('main:open-docs', () => {
-    const docsURL = 'https://docs.usebruno.com';
+    const docsURL = 'https://github.com/kwonbyeongchun/bruno#readme';
     shell.openExternal(docsURL);
   });
 
@@ -2820,7 +2820,7 @@ const registerMainEventHandlers = (mainWindow) => {
               name: brunoConfig.name
             };
           } catch (error) {
-            console.warn(`Skipping invalid Bruno collection at ${pathname}: ${error.message}`);
+            console.warn(`Skipping invalid RestBee collection at ${pathname}: ${error.message}`);
             return { pathname, skipped: true };
           }
         })

@@ -98,7 +98,7 @@ const buildMenuTemplate = (t) => [
     role: 'help',
     submenu: [
       {
-        label: t('ABOUT_BRUNO'),
+        label: t('ABOUT_APP'),
         click: () => {
           const aboutWindow = new BrowserWindow({
             width: 350,
