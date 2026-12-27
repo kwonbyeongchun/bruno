@@ -20,8 +20,8 @@ function createCertsDir(certsDir) {
  *   untrusted-client-cert.pem / untrusted-client-key.pem
  *                                     - self-signed client cert the server rejects (CN=untrusted-client)
  *
- * Point Bruno's client-certificate config at client-cert.pem/client-key.pem (type "cert")
- * or client.pfx (type "pfx"). The CA (ca-cert.pem) must be trusted by Bruno for the TLS
+ * Point RestBee's client-certificate config at client-cert.pem/client-key.pem (type "cert")
+ * or client.pfx (type "pfx"). The CA (ca-cert.pem) must be trusted by RestBee for the TLS
  * handshake to complete — set it as the custom CA cert in Preferences, or disable TLS verification.
  */
 function generateCertificates(certsDir) {

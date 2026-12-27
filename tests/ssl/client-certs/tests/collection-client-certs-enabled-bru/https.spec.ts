@@ -5,7 +5,7 @@ import { buildCommonLocators } from '../../../../utils/page/locators';
 const COLLECTION = 'client-certs-enabled-bru';
 
 // The collection carries a client certificate with `clientCertificates.enabled: true`,
-// so Bruno attaches it. The mTLS handshake succeeds and the request's assertions
+// so RestBee attaches it. The mTLS handshake succeeds and the request's assertions
 // (clientCertPresented: true, subjectCN: bruno-client) all pass.
 test.describe('https with collection client certificate (enabled, bru)', () => {
   // App launch plus the mTLS handshake exceeds the default 30s under parallel load. The budget

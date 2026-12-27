@@ -6,7 +6,7 @@ const { createCertsDir, generateCertificates, verifyCertificates, PFX_PASSPHRASE
 /**
  * Setup mTLS certificates (CA + server + client PEM/PFX) for the client-certificate test server.
  *
- * The CA (ca-cert.pem) is NOT added to the OS truststore — tests trust it via Bruno's
+ * The CA (ca-cert.pem) is NOT added to the OS truststore — tests trust it via RestBee's
  * custom CA preference (or by disabling TLS verification), which keeps this script sudo-free.
  */
 async function setup() {

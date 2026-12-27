@@ -10,7 +10,7 @@ const COLLECTION = 'client-certs-disabled-bru';
 // satisfy the test.
 const TLS_HANDSHAKE_FAILURE = /certificate required|handshake failure|bad certificate|tlsv1.*alert|sslv3 alert|SSL alert number|SSL routines/i;
 
-// The collection's client certificate is present but flagged `disabled: true`, so Bruno
+// The collection's client certificate is present but flagged `disabled: true`, so RestBee
 // withholds it. The mTLS server rejects the request at the TLS handshake — the error
 // surfaced in the response pane is the proof the disable flag is honored.
 test.describe('https with collection client certificate (disabled, bru)', () => {

@@ -10,7 +10,7 @@ const COLLECTION = 'client-certs-disabled-yml';
 // satisfy the test.
 const TLS_HANDSHAKE_FAILURE = /certificate required|handshake failure|bad certificate|tlsv1.*alert|sslv3 alert|SSL alert number|SSL routines/i;
 
-// The opencollection.yml cert entry carries `disabled: true`, so Bruno withholds it. The
+// The opencollection.yml cert entry carries `disabled: true`, so RestBee withholds it. The
 // mTLS server rejects the request at the TLS handshake — the error surfaced in the
 // response pane is the proof the disable flag is honored on the yml parse path.
 test.describe('https with collection client certificate (disabled, yml)', () => {

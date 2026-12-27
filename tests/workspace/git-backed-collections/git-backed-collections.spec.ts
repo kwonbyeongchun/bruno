@@ -180,7 +180,7 @@ test.describe('Git-backed collections', () => {
 
     test('default workspace does not expose Git options on the collection card', async ({ launchElectronApp, createTmpDir }) => {
       // No fixture: the playwright fixture default-seeds preferences to skip onboarding,
-      // and Bruno auto-creates the default workspace under the userData path.
+      // and RestBee auto-creates the default workspace under the userData path.
       const collectionDir = await createTmpDir('git-default-coll');
 
       const app = await launchElectronApp();

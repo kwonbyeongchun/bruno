@@ -10,7 +10,7 @@ const COLLECTION = 'global-client-certs-disabled';
 // satisfy the test.
 const TLS_HANDSHAKE_FAILURE = /certificate required|handshake failure|bad certificate|tlsv1.*alert|sslv3 alert|SSL alert number|SSL routines/i;
 
-// The global client certificate in Preferences carries `disabled: true`, so Bruno
+// The global client certificate in Preferences carries `disabled: true`, so RestBee
 // withholds it. The mTLS server rejects the request at the TLS handshake — the error
 // surfaced in the response pane is the proof the global disable flag is honored.
 test.describe('https with global client certificate (disabled)', () => {

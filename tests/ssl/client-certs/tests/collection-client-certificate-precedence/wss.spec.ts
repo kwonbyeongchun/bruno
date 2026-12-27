@@ -35,7 +35,7 @@ test.describe('wss with collection client certificate taking precedence over glo
       await test.step('Send message and verify the server saw the collection client cert', async () => {
         await locators.runButton().click();
         // Match the reply by content rather than by position: the assertion is about what the
-        // server saw, and Bruno records an outgoing message only once its write completes, so the
+        // server saw, and RestBee records an outgoing message only once its write completes, so the
         // reply can be listed above the ping that triggered it.
         const certReply = locators.messageMatching(/clientCertPresented/);
         await expect(certReply).toHaveText(/clientCertPresented"?\s*:\s*true/);
